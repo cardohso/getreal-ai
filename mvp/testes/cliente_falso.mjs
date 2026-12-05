@@ -23,7 +23,7 @@ export function respostaFalsa(conteudo, esquema) {
     const real = m ? m[1].split(' ').slice(0, 5).join(' ') : '';
     return {
       parametros: [
-        { parametro: 'clareza', nota: 7, explicacao: 'Falaste com ritmo adequado.' },
+        { parametro: 'clareza', nota: 7, explicacao: 'Falaste com frases completas e diretas.' },
         { parametro: 'estrutura das respostas', nota: 5, explicacao: 'Raramente fechaste com o resultado.' },
         { parametro: 'resposta a seguimentos', nota: 6, explicacao: 'Respondeste com coerência ao seguimento.' },
         ...(conteudo.includes('não incluas o parâmetro "contacto visual"') ? [] : [{ parametro: 'contacto visual', nota: 8, explicacao: 'Olhaste para a câmara.' }])

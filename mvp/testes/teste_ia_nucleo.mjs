@@ -55,6 +55,51 @@ ok(r.estado === 502 && r.corpo.erro === 'resposta-invalida', 'resposta que não 
 r = await tratarPedido(clienteFalso({ falhar: true }), { operacao: 'perfil', dados: cfg });
 ok(r.estado === 502 && r.corpo.erro === 'ia-indisponivel' && !/Overloaded/.test(JSON.stringify(r.corpo)), 'modelo indisponível: 502 sem detalhes internos');
 
+// ---------- Frases contraditórias no relatório (prompt v9) ----------
+const perguntasSeg = [
+  ...perguntas,
+  { codigo: 'P3.1', tipo: 'seguimento', texto: 'E qual foi o resultado?', resposta: 'Entregámos a tempo e a equipa ficou mais unida', duracaoSegundos: 15 }
+];
+const pedidoSeg = { operacao: 'relatorio', dados: { cargo: 'Programador júnior', nivel: 'Média', olharMedido: false, perguntas: perguntasSeg } };
+cli = clienteFalso();
+r = await tratarPedido(cli, pedidoSeg);
+const conteudoV9 = cli.pedidos[0].conteudo;
+ok(/Factos verificados pela aplicação/.test(conteudoV9) && /\(pergunta de seguimento/.test(conteudoV9), 'v9: o prompt leva os factos verificados e marca as perguntas de seguimento');
+ok(!/ritmo/i.test(conteudoV9.replace(/não (avalies|comentes)[^\n]*/gi, '')), 'v9: o prompt já não pede para avaliar o ritmo (o modelo só recebe texto)');
+ok(cli.pedidos.length === 1 && r.estado === 200, 'v9: relatório coerente não faz segunda chamada');
+
+// 1.ª resposta contraditória, 2.ª limpa: fica a 2.ª
+let chamadas = 0;
+const contraditorio = (j) => ({ ...j, parametros: j.parametros.map((x) => x.parametro === 'clareza' ? { ...x, explicacao: 'Falas com ritmo regular, mas evitas palavras de preenchimento.' } : x) });
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') && ++chamadas === 1 ? contraditorio(j) : j });
+r = await tratarPedido(cli, pedidoSeg);
+ok(cli.pedidos.length === 2 && /tinha frases a corrigir/.test(cli.pedidos[1].conteudo), 'v9: frase contraditória pede o relatório de novo, com o motivo');
+ok(r.estado === 200 && r.corpo.resultado.parametros.find((x) => x.parametro === 'clareza').explicacao === 'Falaste com frases completas e diretas.', 'v9: fica a segunda versão, sem a contradição');
+
+// As duas respostas contraditórias: frases neutras no lugar das más
+const mau = (j, req) => req.includes('parametros') ? {
+  ...contraditorio(j),
+  aMelhorar: [{ ...j.aMelhorar[0], texto: 'Não respondeste às perguntas de seguimento.' }, j.aMelhorar[1]]
+} : j;
+cli = clienteFalso({ alterar: mau });
+r = await tratarPedido(cli, pedidoSeg);
+const relV9 = r.corpo.resultado;
+const texto = JSON.stringify(relV9);
+ok(r.estado === 200 && cli.pedidos.length === 2, 'v9: se a segunda versão também falha, o relatório sai na mesma (200)');
+ok(!/ritmo|mas evitas|Não respondeste às perguntas de seguimento/i.test(texto), 'v9: as frases contraditórias são trocadas ou retiradas');
+ok(relV9.parametros.every((x) => x.explicacao.length > 10) && relV9.observacoes.some((o) => o.tipo === 'a melhorar') && relV9.observacoes.some((o) => o.tipo === 'ponto forte'), 'v9: ficam explicações neutras e pelo menos uma observação de cada tipo');
+
+// "Não respondeu ao seguimento" só é contradição quando houve resposta
+const semResp = [...perguntas, { codigo: 'P3.1', tipo: 'seguimento', texto: 'E o resultado?', resposta: '', duracaoSegundos: 8 }];
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, aMelhorar: [{ ...j.aMelhorar[0], texto: 'Não respondeste à pergunta de seguimento.' }, j.aMelhorar[1]] } : j });
+r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, perguntas: semResp } });
+ok(cli.pedidos.length === 1 && r.corpo.resultado.observacoes.some((o) => /seguimento/.test(o.texto)), 'v9: sem resposta ao seguimento, dizê-lo não é contradição');
+
+// Inglês: o mesmo controlo, com frases neutras em inglês
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, parametros: j.parametros.map((x) => ({ ...x, explicacao: 'Good speaking pace, but few filler words.' })) } : j });
+r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, idioma: 'en' } });
+ok(r.estado === 200 && cli.pedidos.length === 2 && r.corpo.resultado.parametros.every((x) => !/pace/.test(x.explicacao) && !/[ãçõé]/.test(x.explicacao)), 'v9: em inglês as frases contraditórias passam a neutras em inglês');
+
 // ---------- Pontos fortes e aspetos a melhorar ----------
 const pedidoRel = { operacao: 'relatorio', dados: { cargo: 'Programador júnior', nivel: 'Média', olharMedido: false, perguntas } };
 cli = clienteFalso();
@@ -228,10 +273,10 @@ ok(/exatamente 2 coisas/.test(cli.pedidos[0].conteudo) && /numa só frase curta/
 
 // Q13 (prompt v8): verbos na 3.ª ou 1.ª pessoa no relatório; o Q7 só se aplica aos conselhos
 r = await tratarPedido(alterarRel((j) => {
-  j.parametros.forEach((p) => { p.explicacao = 'Fala com ritmo regular, mas usa palavras de preenchimento. Faltou resultado. Conseguiu situação e ação, mas faltou resultado.'; });
+  j.parametros.forEach((p) => { p.explicacao = 'Fala com clareza, mas usa palavras de preenchimento. Faltou resultado. Conseguiu situação e ação, mas faltou resultado.'; });
   return { parametros: j.parametros, pontosFortes: [{ texto: 'Mencionou interesse na empresa.', excerto: '' }, { texto: 'Mantive uma resposta coerente.', excerto: '' }], aMelhorar: [{ texto: 'Não respondeu ao seguimento e ficou em silêncio, mas deixou-se ficar calmo.', excerto: '' }, { texto: 'Usa mais palavras de preenchimento.', excerto: '' }] };
 }), pedidoRel);
-ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Fala com ritmo regular, mas usa palavras de preenchimento. Faltou resultado. Conseguiste situação e ação, mas faltou resultado.'), 'Q7 e Q13: a descrição das palavras de preenchimento fica igual e "faltou" não passa a "tu"');
+ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Fala com clareza, mas usa palavras de preenchimento. Faltou resultado. Conseguiste situação e ação, mas faltou resultado.'), 'Q7 e Q13: a descrição das palavras de preenchimento fica igual e "faltou" não passa a "tu"');
 ok(r.corpo.resultado.observacoes.map((o) => o.texto).join('|') === 'Mencionaste interesse na empresa.|Mantiveste uma resposta coerente.|Não respondeste ao seguimento e ficaste em silêncio, mas deixaste-te ficar calmo.|Evita palavras de preenchimento.', 'Q13: "Mencionou", "Mantive", "Não respondeu" e os verbos coordenados passam a "tu"; Q7 continua nos conselhos');
 
 // ---------- Adaptador do Ollama, contra um servidor de imitação da API /api/chat ----------

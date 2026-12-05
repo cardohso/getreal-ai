@@ -86,7 +86,7 @@ cd mvp
 npm run testes
 ```
 
-About 220 checks, run on every push by GitHub Actions: the AI core (output validation, prompt-injection defences, content filter), the database schema on an in-memory PostgreSQL ([PGlite](https://pglite.dev)) with Supabase's `auth` schema mocked, the local server, silence handling, the Edge Function and the Netlify publishing rules. End-to-end browser tests are in [`mvp/testes/e2e_browser.js`](mvp/testes/e2e_browser.js).
+About 240 checks, run on every push by GitHub Actions: the AI core (output validation, prompt-injection defences, content filter), the database schema on an in-memory PostgreSQL ([PGlite](https://pglite.dev)) with Supabase's `auth` schema mocked, the local server, silence handling, the Edge Function and the Netlify publishing rules. End-to-end browser tests are in [`mvp/testes/e2e_browser.js`](mvp/testes/e2e_browser.js).
 
 ## Project structure
 

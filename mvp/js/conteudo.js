@@ -183,7 +183,7 @@ window.CONTEUDO = (function () {
         },
         {
           id: 'clareza', nome: 'Clareza', nota: 7, avaliado: true,
-          explicacao: 'Falaste a um ritmo adequado e com vocabulário técnico correto. Usaste "tipo" e "pronto" 14 vezes como palavras de preenchimento.'
+          explicacao: 'Usaste vocabulário técnico correto, mas usaste "tipo" e "pronto" 14 vezes como palavras de preenchimento.'
         },
         {
           id: 'estrutura', nome: 'Estrutura das respostas', nota: 5, avaliado: true,
@@ -233,7 +233,7 @@ window.CONTEUDO = (function () {
     },
     clareza: {
       resultado: 'mantida', nota: 7,
-      texto: 'Revi a contagem na transcrição completa: "tipo" aparece 9 vezes e "pronto" 5 vezes, sobretudo nas respostas sobre o prazo e sobre o erro. O ritmo e o vocabulário técnico continuam a ser o ponto forte deste parâmetro.'
+      texto: 'Revi a contagem na transcrição completa: "tipo" aparece 9 vezes e "pronto" 5 vezes, sobretudo nas respostas sobre o prazo e sobre o erro. O vocabulário técnico continua a ser o ponto forte deste parâmetro.'
     },
     seguimentos: {
       resultado: 'mantida', nota: 7,

@@ -158,3 +158,16 @@ Para cumprir o RNF-D02 e o RNF-D04 com o `qwen3:8b`, o prompt `v8-2026-12-03` en
 Verificação: 97 testes no núcleo (4 novos para a latência, 2 para o Q13); fase 6 nova no teste de ponta a ponta (entrevista até ao fim, um só pedido do relatório, feito no fecho; 7 de 7), fases 1 a 5 com 65 de 65. Os relatórios em português gravados no v7 e no v8 passaram pela validação nova: 19 frases alteradas, todas corretas, sem erros de validação.
 
 **Continua por corrigir:** "a sua" em relatórios em "tu", erros de acentuação do modelo e as notas mais baixas no nível Alta.
+
+## Frases contraditórias no relatório (prompt v9, 5 dez 2026)
+
+Nos relatórios gravados (`docs/medicao_ia/`) ainda havia explicações que se contradiziam: "Fala com ritmo regular, mas evita palavras de preenchimento" (uma qualidade depois do "mas"), "poucas palavras de preenchimento" apresentado como problema, "ritmo lento" inventado (o modelo só recebe texto, não ouve a voz) e "Não respondeste às perguntas de seguimento" quando a P3.1 tinha resposta. Três causas: o prompt pedia para avaliar o ritmo, não dizia o que vem depois do "mas" e não marcava as perguntas de seguimento.
+
+O prompt `v9-2026-12-05`:
+- marca as perguntas de seguimento na transcrição e acrescenta uma linha de "Factos verificados pela aplicação" (perguntas com e sem resposta, seguimentos respondidos, silêncios, reformulações);
+- a clareza passa a "frases completas e diretas, palavras de preenchimento que aparecem na transcrição, vocabulário", sem ritmo;
+- regras novas: não comentar ritmo, velocidade, pausas, tom nem voz; numa explicação a qualidade vem antes do "mas" e o problema depois (poucas palavras de preenchimento é uma qualidade); só dizer "não respondeu" se a transcrição mostrar "(sem resposta)".
+
+A aplicação também verifica: se uma explicação ou observação ainda tiver uma destas contradições, o relatório é pedido uma segunda vez com a lista das frases e o motivo; fica a versão com menos problemas. As frases que ainda falhem são trocadas por uma explicação neutra conforme a nota (em português ou inglês) ou retiradas das observações, ficando sempre pelo menos um ponto forte e um aspeto a melhorar. A segunda chamada só acontece quando há contradição, por isso o tempo do relatório normal não muda.
+
+Verificação: 10 testes novos no núcleo (prompt, segunda chamada, frases neutras, seguimento sem resposta, inglês). Ainda não medido com o modelo real.
