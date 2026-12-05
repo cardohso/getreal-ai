@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const MVP = path.join(AQUI, '..');
 const RAIZ = path.join(MVP, '..');
-const require = createRequire(path.join(RAIZ, 'testes', 'package.json'));
+const require = createRequire(path.join(RAIZ, 'prototipo', 'testes', 'package.json'));
 const { chromium } = require('@playwright/test');
 const SAIDA = path.join(RAIZ, 'docs', 'capturas_mvp');
 fs.mkdirSync(SAIDA, { recursive: true });
