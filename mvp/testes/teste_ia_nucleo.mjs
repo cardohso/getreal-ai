@@ -95,6 +95,11 @@ cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, a
 r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, perguntas: semResp } });
 ok(cli.pedidos.length === 1 && r.corpo.resultado.observacoes.some((o) => /seguimento/.test(o.texto)), 'v9: sem resposta ao seguimento, dizê-lo não é contradição');
 
+// "mas com poucas palavras de preenchimento" (o caso mais frequente no qwen3:8b) é reparado sem segunda chamada
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, parametros: j.parametros.map((x) => x.parametro === 'clareza' ? { ...x, explicacao: 'Usaste frases curtas e diretas, mas com poucas palavras de preenchimento.' } : x) } : j });
+r = await tratarPedido(cli, pedidoSeg);
+ok(cli.pedidos.length === 1 && r.corpo.resultado.parametros.find((x) => x.parametro === 'clareza').explicacao === 'Usaste frases curtas e diretas, com poucas palavras de preenchimento.', 'v9: "mas" antes de uma qualidade é retirado, sem pedir o relatório de novo');
+
 // Inglês: o mesmo controlo, com frases neutras em inglês
 cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, parametros: j.parametros.map((x) => ({ ...x, explicacao: 'Good speaking pace, but few filler words.' })) } : j });
 r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, idioma: 'en' } });

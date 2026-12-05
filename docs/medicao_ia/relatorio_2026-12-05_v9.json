@@ -1,0 +1,509 @@
+{
+  "modelo": "qwen3:8b",
+  "modo": "relatorio",
+  "versaoPrompt": "v9-2026-12-05",
+  "data": "2026-12-05",
+  "origem": "guiões de latencia_2026-12-03_v8.json",
+  "registos": [
+    {
+      "n": 1,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 19369,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas não seguem a estrutura situação, ação, resultado."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento, mas com pouca profundidade."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Demonstraste interesse pela empresa e pela oportunidade de aprendizagem.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Treina para estruturar melhor as respostas com situação, ação e resultado.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Evita respostas vagas e treina a responder a todas as perguntas.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para responder a todas as perguntas e estrutura melhor as respostas com situação, ação e resultado."
+      }
+    },
+    {
+      "n": 2,
+      "idioma": "pt",
+      "nivel": "Média",
+      "chamadas": 1,
+      "ms": 20549,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 7,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 6,
+            "explicacao": "Muitas respostas não seguem situação, ação e resultado, mas algumas têm elementos de ação."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento, mas a resposta foi pouco detalhada e não coerente com a anterior."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em equipa na faculdade.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Demonstraste interesse pela empresa e pela oportunidade de aprendizagem.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Melhora a estrutura das respostas, incluindo situação, ação e resultado.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Evita respostas vazias e silêncios prolongados, especialmente em perguntas sobre lidar com pressão.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para responder com mais clareza e estrutura, especialmente em perguntas que exigem exemplos concretos."
+      }
+    },
+    {
+      "n": 3,
+      "idioma": "pt",
+      "nivel": "Alta",
+      "chamadas": 1,
+      "ms": 30857,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 5,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Mencionaste situações, mas faltou ação e resultado em algumas respostas."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste ao seguimento, mas a resposta foi pouco detalhada e não mostraste evolução."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo no projeto da faculdade.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste interesse pela empresa e motivação para aprender, o que demonstra clareza de propósito.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Aumenta a clareza das respostas, evitando frases curtas e ambíguas.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Treina a estrutura das respostas, incluindo situação, ação e resultado em cada resposta.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          }
+        ],
+        "proximoPasso": "Treina a elaboração de respostas com mais detalhe e clareza, especialmente em situações de pressão e resolução de conflitos."
+      }
+    },
+    {
+      "n": 4,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 27410,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltam contexto e resultado, limitando a clareza."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste à pergunta de seguimento, mas sem profundidade ou coerência com a resposta anterior."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de trabalho em equipa no projeto da faculdade.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste que está a trabalhar em melhorar a sua organização, o que mostra autoconsciência.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como lidou com o conflito, incluindo ações e resultados concretos.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Respondeste a perguntas importantes sem resposta, o que pode gerar dúvidas.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para explicar melhor as tuas ações e resultados em cada resposta, e evita ficar em silêncio em perguntas importantes."
+      }
+    },
+    {
+      "n": 5,
+      "idioma": "pt",
+      "nivel": "Média",
+      "chamadas": 1,
+      "ms": 27567,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltaram ação e resultado, com foco apenas em situações."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste ao seguimento com uma resposta vaga, sem desenvolver a situação."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste interesse pela empresa e motivação para aprender.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como lidaste com a situação, incluindo ações e resultados.",
+            "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde às perguntas de seguimento com mais detalhe e clareza.",
+            "excerto": "Não sei bem o que mudaria."
+          }
+        ],
+        "proximoPasso": "Treina para dar mais detalhe nas respostas, explicando claramente as ações e resultados em cada situação."
+      }
+    },
+    {
+      "n": 6,
+      "idioma": "en",
+      "nivel": "Alta",
+      "chamadas": 1,
+      "ms": 23633,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "You provided clear and direct answers, but used some filler words like 'I think' and 'I am'."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "You mentioned situations but lacked the action and result components in most responses."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "You answered the follow-up question but could have provided more detail about the situation."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "You demonstrated an understanding of teamwork by mentioning splitting tasks in a university project.",
+            "excerto": "I talked to him, we split the tasks differently and delivered on time."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "You showed an awareness of personal development by mentioning working on being more organised.",
+            "excerto": "I think I am a bit disorganised, but I am working on it."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "You should provide more specific examples of your experience and skills in marketing.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "You should structure your answers using the situation, action, and result framework.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Practice providing more detailed and structured responses, focusing on specific examples of your experience and skills in marketing."
+      }
+    },
+    {
+      "n": 7,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 2,
+      "ms": 50533,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 5,
+            "explicacao": "As respostas foram compreensíveis, com algumas frases pouco diretas."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 4,
+            "explicacao": "Muitas respostas faltam situação, ação e resultado, especialmente nas respostas mais curtas."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento, mas com respostas pouco detalhadas e sem profundidade."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de problemas em grupo durante o estágio.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mantiveste uma postura positiva ao reconhecer a necessidade de melhorar a organização.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor as situações com mais detalhe, incluindo ações e resultados.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde a perguntas de seguimento com mais profundidade e exemplos concretos.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina a estrutura das respostas com situação, ação e resultado, e responde a perguntas de seguimento com mais detalhe."
+      }
+    },
+    {
+      "n": 8,
+      "idioma": "pt",
+      "nivel": "Média",
+      "chamadas": 1,
+      "ms": 21891,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltam situação, ação e resultado, especialmente em exemplos concretos."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento, mas com pouca profundidade e sem coerência entre respostas."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de problemas em equipa durante um projeto académico.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Demonstraste interesse pela empresa e pela oportunidade de aprendizagem.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Aumenta a clareza e a profundidade nas respostas, especialmente em exemplos concretos.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Evita respostas vagas e fala mais sobre o que fizeste, como fizeste e o que resultou.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para dar mais detalhe nas respostas e explicar melhor os teus exemplos com situação, ação e resultado."
+      }
+    },
+    {
+      "n": 9,
+      "idioma": "pt",
+      "nivel": "Alta",
+      "chamadas": 2,
+      "ms": 45585,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 5,
+            "explicacao": "As respostas foram compreensíveis, com algumas frases pouco diretas."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 4,
+            "explicacao": "Muitas respostas não seguem a estrutura situação, ação, resultado, mas algumas incluem ações concretas."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 3,
+            "explicacao": "Respondeste ao seguimento com uma frase curta e pouco detalhada, sem desenvolver o exemplo."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo no projeto da faculdade.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste a intenção de melhorar a organização, o que demonstra autoconsciência.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Expande as respostas com mais detalhes sobre ações e resultados, usando a estrutura situação, ação, resultado.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde a perguntas complexas com mais conteúdo, evitando respostas curtas ou vazias.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina a estrutura das respostas com mais detalhes e desenvolve respostas para perguntas complexas."
+      }
+    },
+    {
+      "n": 10,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 21019,
+      "estado": 200,
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltam situação, ação e resultado claros."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste ao seguimento, mas com pouca profundidade e sem coerência."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em equipa.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste interesse pela empresa e motivação para aprender.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor as situações com situação, ação e resultado.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde com mais detalhe e evita respostas vagas.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          }
+        ],
+        "proximoPasso": "Treina para dar exemplos mais concretos e estruturar melhor as respostas com situação, ação e resultado."
+      }
+    }
+  ]
+}

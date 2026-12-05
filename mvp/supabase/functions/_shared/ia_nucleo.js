@@ -466,6 +466,15 @@ function factos(d) {
    depois de "mas" ("..., mas evita palavras de preenchimento"), poucas palavras de preenchimento como problema,
    e "não respondeu ao seguimento" quando a transcrição tem a resposta. Devolve o motivo, ou null. */
 const SEM_AUDIO = /(?<![\p{L}])(ritmo|velocidade|pausad[oa]s?|tom de voz|entoa[cç][aã]o|pace|tone of voice|speaking speed)(?![\p{L}])/iu;
+/* O qwen3:8b insiste em "Usa frases curtas e diretas, mas com poucas palavras de preenchimento" (medição v9):
+   quando a parte depois de "mas" é uma qualidade, o "mas" sai, sem pedir o relatório de novo */
+function repararMas(t) {
+  return String(t)
+    .replace(/,?\s+mas\s+(?:com\s+)?(poucas|nenhumas?|sem)\s+((?:\p{L}+\s+)?palavras de preenchimento)/giu, function (_m, q, resto) { return (/^sem$/i.test(q) ? ', sem ' : ', com ' + q.toLowerCase() + ' ') + resto; })
+    .replace(/,?\s+but\s+(?:with\s+)?(few|no|minimal|very few)\s+((?:\p{L}+\s+)?filler words?)/giu, function (_m, q, resto) { return ', with ' + q.toLowerCase() + ' ' + resto; })
+    .replace(/,?\s+mas\s+(evit\p{L}*)\s+((?:\p{L}+\s+)?palavras de preenchimento)/giu, ' e $1 $2')
+    .replace(/,?\s+but\s+(avoid\p{L}*)\s+((?:\p{L}+\s+)?filler words?)/giu, ' and $1 $2');
+}
 const QUALIDADE_DEPOIS_DE_MAS = /(?<![\p{L}])(mas|but)(?![\p{L}])[^.]*?(?<![\p{L}])(evit\p{L}*|poucas|nenhumas?|sem|avoid\p{L}*|few|no|minimal)\s+(\p{L}+\s+)?(palavras de preenchimento|filler words?)/iu;
 const POUCAS_COMO_PROBLEMA = /(?<![\p{L}])(poucas|nenhumas?|few|minimal)\s+(palavras de preenchimento|filler words?)[^.]*(o que|pode|dificult|hesita|limit|which|may|might)/iu;
 const NAO_RESPONDEU_SEGUIMENTO = /(?<![\p{L}])(n[aã]o\s+(respond\p{L}*|deste resposta)|did not (respond|answer)|didn'?t (respond|answer))[^.]*(seguimento|follow-?up)/iu;
@@ -520,7 +529,7 @@ function validarRelatorio(r, d) {
   const olhar = d.olharMedido === true;
   // Q11 (medição de 3 dez): num relatório em inglês, uma frase que o modelo escreveu em português fica pelo menos em "tu"
   const PT_FRASE = /(?<![\p{L}])(tu|não|deste|foste|respostas|o que|também)(?![\p{L}])/iu;
-  const rel = function (t, conselho) { return idiomaDe(d) === 'en' && !PT_FRASE.test(t) ? t : relatorioTu(t, conselho); };
+  const rel = function (t, conselho) { t = repararMas(t); return idiomaDe(d) === 'en' && !PT_FRASE.test(t) ? t : relatorioTu(t, conselho); };
   const esperados = olhar ? PARAMETROS : PARAMETROS.slice(1);
   const parametros = [];
   esperados.forEach(function (nome) {
