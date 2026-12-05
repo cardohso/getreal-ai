@@ -6,7 +6,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![No build step](https://img.shields.io/badge/frontend-vanilla%20JS-f7df1e)
 
-**[Try the demo](DEMO_URL)** - no account needed (simulated interviewer, data stays in your browser).
+**[Try the demo](https://cardohso.github.io/getreal-ai/)** - no account needed (simulated interviewer, data stays in your browser).
 
 > The interface and the project documentation are in **European Portuguese**: it is a university project from the Master's in Computer Engineering at ISEC (Coimbra, Portugal), built for the Requirements Analysis course in 2026.
 

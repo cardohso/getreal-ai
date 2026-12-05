@@ -1,0 +1,35 @@
+name: Demonstração (GitHub Pages)
+
+# Publica a app em modo de demonstração: sem conta, com a IA simulada e os dados só no browser.
+on:
+  push:
+    branches: [main]
+    paths: ['mvp/index.html', 'mvp/css/**', 'mvp/js/**', '.github/workflows/demo.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar o site
+        run: |
+          mkdir _site
+          cp -R mvp/index.html mvp/css mvp/js _site/
+          printf 'window.GETREAL_CONFIG = { supabaseUrl: "", supabaseAnonKey: "", ia: "simulada", demo: true };\n' > _site/js/config.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
