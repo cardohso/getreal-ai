@@ -44,7 +44,7 @@ flowchart LR
     U -.->|eye contact, on device| M[MediaPipe]
 ```
 
-- **Frontend:** vanilla HTML, CSS and JavaScript, no framework and no build step ([`mvp/`](mvp/)).
+- **Frontend:** vanilla HTML, CSS and JavaScript, no framework and no build step ([`mvp/`](mvp/)). The app code is split by concern in [`mvp/js/app/`](mvp/js/app/) (state, screens, interview state machine, AI requests, actions) and loaded in order by `index.html`.
 - **Backend:** Supabase (authentication, PostgreSQL with row-level security, SQL functions) and a Deno Edge Function that checks the session and usage limits ([`mvp/supabase/`](mvp/supabase/)).
 - **AI:** an open model (`qwen3:8b`) on [Ollama](https://ollama.com), so it is free and no AI provider receives the data. The AI core ([`ia_nucleo.js`](mvp/supabase/functions/_shared/ia_nucleo.js)) builds the prompts, asks for JSON that matches a schema, repairs or rejects invalid output, defends against prompt injection and filters content before it is spoken. Anthropic's API is supported as a paid alternative.
 

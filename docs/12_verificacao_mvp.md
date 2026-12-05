@@ -64,7 +64,7 @@ sequenceDiagram
 
 | Componente | Tecnologia | Responsabilidade | Ficheiros |
 |---|---|---|---|
-| App | HTML, CSS e JavaScript sem dependências, alojada no Netlify | Ecrãs E01 a E12, máquina de estados da entrevista, fila no telemóvel | `mvp/index.html`, `mvp/js/app.js`, `mvp/js/dados.js` |
+| App | HTML, CSS e JavaScript sem dependências, alojada no Netlify | Ecrãs E01 a E12, máquina de estados da entrevista, fila no telemóvel | `mvp/index.html`, `mvp/js/app/` (ecrãs, entrevista, ações) e `mvp/js/app.js` (arranque), `mvp/js/dados.js` |
 | Voz do browser | Web Speech API (síntese e reconhecimento) | Fala do entrevistador; transcrição da resposta (decisão D2 revista) | `mvp/js/voz.js` |
 | Medição do olhar | MediaPipe Face Landmarker, no browser | Percentagem do tempo virado para a câmara, sem guardar vídeo | `mvp/js/olhar.js` |
 | Supabase | Autenticação por e-mail e PostgreSQL com regras de acesso por linha | Conta, 13 tabelas do modelo lógico, funções de guardar e carregar, limites de uso | `mvp/supabase/schema.sql` |
