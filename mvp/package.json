@@ -2,7 +2,7 @@
   "name": "getreal-ai-mvp",
   "version": "1.0.0",
   "private": true,
-  "description": "GetReal AI - MVP funcional (Meta 3, Aula 12)",
+  "description": "GetReal AI - treino de entrevistas de emprego com um entrevistador de IA",
   "type": "module",
   "scripts": {
     "local": "node servidor-local.mjs",

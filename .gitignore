@@ -4,3 +4,5 @@ node_modules/
 mvp/testes/capturas/
 mvp/supabase/.temp/
 .claude/settings.local.json
+.claude/
+.DS_Store

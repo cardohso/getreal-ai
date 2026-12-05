@@ -3,7 +3,7 @@
 
 **Objetivo da aula:** identificar, estruturar e modelar a informação necessária ao funcionamento da aplicação.
 
-**Base:** casos de uso do MVP, com a numeração de `docs/09_casos_de_uso.md` (`metas_anteriores/dcu_3_casos_uso.md` e revisão em `docs/06_diagramas_sequencia.md`, secção 1), diagramas de sequência da Aula 09 (operações e mensagens trocadas), ecrãs E01 a E08 (`docs/01_ecras.md`) e conteúdo da IA e estados (`docs/03_interacoes_estados.md`).
+**Base:** casos de uso do MVP, com a numeração de `docs/09_casos_de_uso.md` (`docs/academico/fase1/dcu_3_casos_uso.md` e revisão em `docs/06_diagramas_sequencia.md`, secção 1), diagramas de sequência da Aula 09 (operações e mensagens trocadas), ecrãs E01 a E08 (`docs/01_ecras.md`) e conteúdo da IA e estados (`docs/03_interacoes_estados.md`).
 
 **Imagens:** o código Mermaid está neste documento e as imagens em `docs/modelo_dominio/` (SVG e PNG). Para as voltar a gerar: `node docs/gerar_mermaid.js docs/07_modelo_dominio.md docs/modelo_dominio`.
 

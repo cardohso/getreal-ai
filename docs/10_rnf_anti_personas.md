@@ -5,7 +5,7 @@
 
 **Decisões confirmadas pelo grupo (Aula 11):** idade mínima de 16 anos para criar conta (RNF-P07, AP4) e valores alvo dos critérios mensuráveis deste catálogo. Os valores de custo (RNF-D06) e de latência (RNF-D02) serão revistos se os fornecedores de IA escolhidos para o protótipo funcional não os permitirem.
 
-**Base:** objetivos O1 a O6 e catálogo de requisitos funcionais (`docs/09_casos_de_uso.md`), softgoals do modelo i\* e personas da Fase I (`metas_anteriores/aula02_visao_produto_stakeholders.md`), diagramas de sequência (`docs/06_diagramas_sequencia.md`), modelo de domínio (`docs/07_modelo_dominio.md`) e decisões D1 e D2 (`docs/08_conta_e_gravacao.md`). Os requisitos RNF-S01 a RNF-S04, RNF-P01, RNF-P02, RNF-U01 e RNF-A01, definidos com a conta, entram neste catálogo com o mesmo número.
+**Base:** objetivos O1 a O6 e catálogo de requisitos funcionais (`docs/09_casos_de_uso.md`), softgoals do modelo i\* e personas da Fase I (`docs/academico/fase1/aula02_visao_produto_stakeholders.md`), diagramas de sequência (`docs/06_diagramas_sequencia.md`), modelo de domínio (`docs/07_modelo_dominio.md`) e decisões D1 e D2 (`docs/08_conta_e_gravacao.md`). Os requisitos RNF-S01 a RNF-S04, RNF-P01, RNF-P02, RNF-U01 e RNF-A01, definidos com a conta, entram neste catálogo com o mesmo número.
 
 ---
 

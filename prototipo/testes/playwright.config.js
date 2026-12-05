@@ -18,7 +18,7 @@ module.exports = defineConfig({
   },
   webServer: {
     // No Windows o comando é "python"; no Mac (e no Linux) é "python3"
-    command: (process.platform === 'win32' ? 'python' : 'python3') + ' -m http.server 8766 --directory ../prototipo',
+    command: (process.platform === 'win32' ? 'python' : 'python3') + ' -m http.server 8766 --directory ..',
     url: 'http://localhost:8766',
     reuseExistingServer: true,
     timeout: 20000

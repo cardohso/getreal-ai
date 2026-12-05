@@ -4,7 +4,7 @@
 **Pressupostos**
 - Casos de uso do MVP: **UC1** Configurar oponente de IA; **UC2** Realizar simulação de entrevista; **UC3** Receber relatório de feedback. "Transversal" indica um ecrã que serve vários casos de uso ou a navegação.
 - Fora do âmbito: autenticação e pagamentos. O protótipo assume um utilizador já identificado.
-- Todos os ecrãs seguem o estilo escuro do mockup v2 (tokens no `CLAUDE.md`). O avatar é uma forma simples, sem fotografia.
+- Todos os ecrãs seguem o estilo escuro do mockup v2 (tokens em `docs/mockup/`). O avatar é uma forma simples, sem fotografia.
 - Pausa, carregamento, erro, indisponibilidade da IA e confirmações são **estados ou diálogos** dentro dos ecrãs e não ecrãs próprios. São detalhados em P3 (`docs/03_interacoes_estados.md`).
 
 ---

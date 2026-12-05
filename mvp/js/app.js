@@ -19,6 +19,7 @@
   const $tel = document.getElementById('telefone');
   const q = new URLSearchParams(location.search);
   const COM_PAINEL = q.get('painel') === '1';
+  const DEMO = !!(window.GETREAL_CONFIG || {}).demo;      // site de demonstração: entrar sem conta, IA simulada
 
   /* ======================================================================
    * Ícones (traço simples, nomes da biblioteca Lucide)
@@ -334,6 +335,8 @@
     const a = S.auth;
     return '<div class="conteudo" style="padding-top:56px;gap:16px">' +
       '<div class="marca">GetReal AI</div><h1 class="titulo">Treina entrevistas com um entrevistador de IA</h1>' +
+      (DEMO && D.modo === 'local' ? '<div class="cartao demo" data-estado="demo"><p><strong>Demonstração.</strong> Experimenta sem criar conta: as respostas do entrevistador são simuladas e os dados ficam só neste browser.</p>' +
+        '<button class="btn prim" data-a="experimentarDemo" ' + (a.aCarregar ? 'disabled' : '') + '>Experimentar sem conta</button></div>' : '') +
       '<p class="sec">Entra na tua conta para continuar a treinar.</p>' + faixaAuth() +
       '<form data-form="entrar" novalidate style="display:flex;flex-direction:column;gap:16px">' +
       campoAuth('campoEmail', 'E-mail', 'email', { tipo: 'email', auto: 'email' }) +
@@ -1761,6 +1764,21 @@
     voltar: voltar,
     /* E09 a E11 */
     mostrarPw: function () { S.auth.mostrar = !S.auth.mostrar; render(); },
+    experimentarDemo: async function () {
+      const a = S.auth;
+      a.aCarregar = true;
+      render();
+      try {
+        await D.criarConta('demo-' + D.uuid().slice(0, 8) + '@exemplo.pt', D.uuid());
+        log('Conta de demonstração criada');
+        S.auth = novoAuth();
+        await entrarNaApp();
+      } catch (e) {
+        a.aCarregar = false;
+        a.faixa = 'ligacao';
+        render();
+      }
+    },
     irCriarConta: function () { const em = S.auth.email; S.auth = novoAuth(em); ir('E10'); },
     irEntrar: function () { const em = S.auth.email; S.auth = novoAuth(em); ir('E09', S.pilha.length ? 'voltar' : 'substituir'); S.pilha = []; },
     irRecuperar: function () { const em = S.auth.email; S.auth = novoAuth(em); ir('E11'); },

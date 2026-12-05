@@ -12,7 +12,7 @@
 
 **Como executar**
 ```bash
-cd testes
+cd prototipo/testes
 npm install
 npx playwright test
 ```
@@ -80,7 +80,7 @@ Os resultados ficam em `testes/resultados/` e as capturas em `docs/capturas_prot
 
 Todos os estados da matriz B1 estão cobertos: são 46 capturas no total.
 
-### 2.4 Consistência com o mockup v2 (`mockup_ecra_entrevista/Entrevista_v2.dc.html`)
+### 2.4 Consistência com o mockup v2 (`docs/mockup/Entrevista_v2.dc.html`)
 
 | Elemento | Esperado (mockup) | Medido no protótipo |
 |---|---|---|

@@ -3,7 +3,7 @@
 
 **Porquê este documento:** a Fase III pede um relatório final com "MVP, catálogo de requisitos funcionais e casos de uso especificados" e com rastreabilidade entre objetivos, requisitos, casos de uso, diagramas de sequência, modelo de domínio e funcionalidades. Este documento junta numa só versão as alterações das Aulas 09 e 10 e as decisões D1 (conta) e D2 (sem gravação).
 
-**Base:** ficha UC-001 da Fase II (`metas_anteriores/UC_Realizar_simulacao_de_entrevista.docx`), DCU da Fase II (`metas_anteriores/dcu_3_casos_uso.md`), `docs/06_diagramas_sequencia.md`, `docs/07_modelo_dominio.md` e `docs/08_conta_e_gravacao.md`.
+**Base:** ficha UC-001 da Fase II (ficha UC da Fase II), DCU da Fase II (`docs/academico/fase1/dcu_3_casos_uso.md`), `docs/06_diagramas_sequencia.md`, `docs/07_modelo_dominio.md` e `docs/08_conta_e_gravacao.md`.
 
 ---
 
@@ -41,7 +41,7 @@ Imagem: `docs/casos_de_uso/DCU.svg` e `DCU.png` (gerados com `node docs/casos_de
 
 ## 3. Objetivos do produto (da Fase I)
 
-Os objetivos vêm da visão do produto e dos objetivos dos stakeholders (`metas_anteriores/aula02_visao_produto_stakeholders.md`, secções 3 a 5).
+Os objetivos vêm da visão do produto e dos objetivos dos stakeholders (`docs/academico/fase1/aula02_visao_produto_stakeholders.md`, secções 3 a 5).
 
 | ID | Objetivo | Origem na Fase I |
 |---|---|---|

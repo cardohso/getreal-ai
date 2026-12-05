@@ -1,6 +1,6 @@
 /* GetReal AI - MVP (Meta 3, Aula 12), a partir do protótipo da Meta 2
    Redesign "A claro" (2 dez 2026): videochamada com o entrevistador em destaque e interface clara.
-   Substitui os tokens escuros do mockup v2 (decisão a confirmar pelo grupo; ver CLAUDE.md). */
+   Substitui os tokens escuros do mockup v2 (redesign "A claro", dezembro de 2026). */
 
 :root {
   --fundo: #F4F6F8;
@@ -434,3 +434,7 @@ form { margin: 0; }
 
 /* Selo "Powered by Netlify" que o Netlify injeta no site publicado (o plano gratuito não deixa desligá-lo nas definições) */
 #nl-badge-frame, #nl-hud-frame { display: none !important; }
+
+/* Demonstração sem conta (site de portefólio) */
+.cartao.demo { border-color: var(--acento); background: #EEF7F6; }
+.cartao.demo p { margin: 0; color: var(--texto); line-height: 1.45; }

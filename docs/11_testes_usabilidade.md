@@ -25,7 +25,7 @@ Os resultados validam os requisitos de usabilidade RNF-U01 a RNF-U04 (`docs/10_r
 | Q6 | O participante percebe que o relatório é de treino, e qual o próximo passo? | Respostas às perguntas de T4 | 2 respostas certas em 2 (RNF-Q03, RF-35) |
 | Q7 | O participante percebe o que acontece à sua voz? | Pergunta da conversa final | Resposta compatível com o E01 (decisão D2 revista) |
 
-**Nota sobre o tempo de T2.** Com o modelo local no computador do João, gerar o entrevistador pode demorar até um minuto. O RNF-U03 mede a interação do participante, por isso o tempo de T2 termina ao tocar em "Continuar" em E04. O tempo de geração do entrevistador regista-se à parte, como latência da IA (RNF-D02).
+**Nota sobre o tempo de T2.** Com o modelo local no computador que serve a IA, gerar o entrevistador pode demorar até um minuto. O RNF-U03 mede a interação do participante, por isso o tempo de T2 termina ao tocar em "Continuar" em E04. O tempo de geração do entrevistador regista-se à parte, como latência da IA (RNF-D02).
 
 ## 2. Participantes e papéis
 
@@ -58,9 +58,9 @@ Os resultados validam os requisitos de usabilidade RNF-U01 a RNF-U04 (`docs/10_r
 - Cronómetro (telemóvel do observador).
 
 **Antes do primeiro participante (uma vez)**
-1. Arrancar o Ollama e o servidor no computador do João. No plano principal, atualizar o segredo `IA_URL` no Supabase com o endereço do túnel.
+1. Arrancar o Ollama e o servidor no computador que serve a IA. No plano principal, atualizar o segredo `IA_URL` no Supabase com o endereço do túnel.
 2. Fazer uma entrevista completa de ensaio no telemóvel de teste e confirmar que o entrevistador e o relatório são gerados.
-3. Anotar o modelo usado (por exemplo `qwen3:8b`) e se o computador do João tem placa gráfica.
+3. Anotar o modelo usado (por exemplo `qwen3:8b`) e se o computador que serve a IA tem placa gráfica.
 
 **Antes de cada participante**
 1. Confirmar que o servidor de IA está ligado: a página abre e o E05 gera o entrevistador.
@@ -161,7 +161,7 @@ Só o "Sucesso" conta para a taxa de sucesso.
   - se lê o diálogo de confirmação.
 
 ### T6 - Quando a IA não está disponível (cenário de erro) · máximo 3 min
-Antes de ler a tarefa, o observador desliga o servidor de IA: fecha o `servidor-local.mjs` no computador do João.
+Antes de ler a tarefa, o observador desliga o servidor de IA: fecha o `servidor-local.mjs` no computador que serve a IA.
 
 > "Começa uma nova entrevista para o mesmo cargo e chega até à primeira pergunta do entrevistador."
 

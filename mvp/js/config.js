@@ -10,9 +10,11 @@
  *
  * ia: 'servidor' usa o modelo de IA real (Ollama, gratuito: pela Edge Function no modo Supabase, ou /api/ia no modo local);
  *     'simulada' usa o conteúdo pré-definido de js/conteudo.js (como no protótipo da Meta 2).
+ * demo: true mostra "Experimentar sem conta" no ecrã de entrada (só no modo local; usar com ia: 'simulada').
  */
 window.GETREAL_CONFIG = {
   supabaseUrl: '',
   supabaseAnonKey: '',
-  ia: 'servidor'
+  ia: 'servidor',
+  demo: false
 };

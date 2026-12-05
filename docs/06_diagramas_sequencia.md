@@ -5,7 +5,7 @@
 
 **Numeração e fichas completas dos casos de uso:** `docs/09_casos_de_uso.md` (UC-001 Realizar simulação, como na ficha da Fase II; UC-002 Configurar oponente; UC-003 Receber relatório; UC-004 Gerir conta).
 
-**Base:** `metas_anteriores/dcu_3_casos_uso.md` (casos de uso do MVP), `metas_anteriores/UC_Realizar_simulacao_de_entrevista.docx` (UC-002 detalhado), `docs/02_navegacao.md` (ecrãs E01 a E08) e `docs/03_interacoes_estados.md` (interações com a IA e estados B2 a B10).
+**Base:** `docs/academico/fase1/dcu_3_casos_uso.md` (casos de uso do MVP), ficha UC da Fase II (UC-002 detalhado), `docs/02_navegacao.md` (ecrãs E01 a E08) e `docs/03_interacoes_estados.md` (interações com a IA e estados B2 a B10).
 
 **Diagramas:** o código Mermaid de cada diagrama está neste documento. Os diagramas da conta (DSS-04 a DSS-06) estão em `docs/08_conta_e_gravacao.md`. As imagens estão em `docs/diagramas_sequencia/` (SVG e PNG), com o mesmo nome do identificador (por exemplo `DSS-02a.svg`).
 

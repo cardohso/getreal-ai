@@ -2,9 +2,11 @@
 # No Netlify: Base directory = mvp, Build command vazio, Publish directory = mvp
 [build]
   publish = "."
-  # Gera js/config.js a partir das variáveis do site no Netlify (SUPABASE_URL e SUPABASE_ANON_KEY),
-  # para que os valores do projeto não fiquem no repositório. Sem elas, fica o config.js do repositório (modo local).
-  command = '''[ -n "$SUPABASE_URL" ] && printf 'window.GETREAL_CONFIG = { supabaseUrl: "%s", supabaseAnonKey: "%s", ia: "servidor" };\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > js/config.js || echo "Sem SUPABASE_URL: modo local"'''
+  # Gera js/config.js a partir das variáveis do site no Netlify, para que os valores do projeto não fiquem no repositório:
+  #   GETREAL_DEMO=1: demonstração sem conta, com a IA simulada e os dados só no browser (site do portefólio);
+  #   SUPABASE_URL e SUPABASE_ANON_KEY: conta e dados no Supabase, IA real pela função "ia".
+  # Sem nenhuma, fica o config.js do repositório (modo local).
+  command = '''if [ -n "$GETREAL_DEMO" ]; then printf 'window.GETREAL_CONFIG = { supabaseUrl: "", supabaseAnonKey: "", ia: "simulada", demo: true };\n' > js/config.js; elif [ -n "$SUPABASE_URL" ]; then printf 'window.GETREAL_CONFIG = { supabaseUrl: "%s", supabaseAnonKey: "%s", ia: "servidor" };\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > js/config.js; else echo "Modo local"; fi'''
 
 # Só se publicam index.html, css/ e js/. O resto da pasta mvp (servidor local, testes, código da função,
 # guia e configuração) responde 404. "force = true" é obrigatório: sem ele, o Netlify serve o ficheiro quando

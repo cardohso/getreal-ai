@@ -12,7 +12,7 @@ Os resultados dos testes de usabilidade com 5 utilizadores ficam em `docs/11_tes
 - **Modo local:** contas e dados no browser. A IA usa o núcleo verdadeiro com um cliente de teste no lugar do modelo.
 - **Esquema da base de dados:** testado numa base PostgreSQL em memória (PGlite), com o esquema `auth` do Supabase imitado.
 - **Browser:** o do painel de pré-visualização (Chromium).
-- **Ainda não verificado:** o Ollama real no computador do João, o Supabase real e telemóveis reais. As linhas que dependem disso estão marcadas "Por medir".
+- **Ainda não verificado:** o Ollama real no computador que serve a IA, o Supabase real e telemóveis reais. As linhas que dependem disso estão marcadas "Por medir".
 
 ---
 
@@ -69,7 +69,7 @@ sequenceDiagram
 | Medição do olhar | MediaPipe Face Landmarker, no browser | Percentagem do tempo virado para a câmara, sem guardar vídeo | `mvp/js/olhar.js` |
 | Supabase | Autenticação por e-mail e PostgreSQL com regras de acesso por linha | Conta, 13 tabelas do modelo lógico, funções de guardar e carregar, limites de uso | `mvp/supabase/schema.sql` |
 | Função ia | Edge Function do Supabase (Deno) | Verifica a sessão e os limites e reencaminha para o servidor de IA do grupo | `mvp/supabase/functions/ia/index.ts` |
-| Servidor de IA do grupo | Node.js com Ollama (`qwen3:8b`, sem raciocínio), no computador do João, exposto por um túnel HTTPS com palavra secreta | Prompts, chamada ao modelo, validação e filtro | `mvp/servidor-local.mjs`, `mvp/supabase/functions/_shared/ia_nucleo.js` |
+| Servidor de IA do grupo | Node.js com Ollama (`qwen3:8b`, sem raciocínio), no computador que serve a IA, exposto por um túnel HTTPS com palavra secreta | Prompts, chamada ao modelo, validação e filtro | `mvp/servidor-local.mjs`, `mvp/supabase/functions/_shared/ia_nucleo.js` |
 
 ## 2. Desvios ao desenho (justificação)
 
@@ -82,7 +82,7 @@ sequenceDiagram
 | API GetReal própria (DS-C1) | Funções SQL do Supabase (com regras de acesso por linha) e a função `ia` | Menos código de servidor; a segurança fica nas regras da base de dados (RI20) |
 | Transcrição no dispositivo (D2) | Reconhecimento de voz do browser; no Chrome, um serviço da Google | Decisão do grupo (D2 revista, 25 nov 2026): o GetReal AI não recebe nem guarda áudio |
 | Contestar uma avaliação (Meta 2) | Retirado | Fora do catálogo RF-30 a RF-36 desde o relatório da Meta 2 |
-| Acesso à IA só pela função `ia`, que verifica a sessão e os limites | Nos testes de usabilidade, pela função `ia` (plano principal); se o site publicado não estiver pronto, pelo túnel direto, sem palavra secreta (plano de recurso) | Decisão T3 (2 dez 2026, a confirmar pelo grupo; `mvp/LEIAME.md`). O plano de recurso deixa a IA do computador do João acessível a quem souber o endereço enquanto o túnel estiver aberto, sem dados de outras pessoas expostos |
+| Acesso à IA só pela função `ia`, que verifica a sessão e os limites | Nos testes de usabilidade, pela função `ia` (plano principal); se o site publicado não estiver pronto, pelo túnel direto, sem palavra secreta (plano de recurso) | Decisão T3 (2 dez 2026, a confirmar pelo grupo; `mvp/LEIAME.md`). O plano de recurso deixa a IA do computador que serve a IA acessível a quem souber o endereço enquanto o túnel estiver aberto, sem dados de outras pessoas expostos |
 | Estilo escuro do mockup v2 | Redesign "A claro": interface clara por omissão e o entrevistador no topo do E06, em toda a largura, como numa videochamada | Proposta do João (2 dez 2026, a confirmar pelo grupo): mais legível e com o entrevistador como elemento principal, coerente com o vídeo fotorrealista do produto. Contraste, áreas de toque e testes de ponta a ponta verificados de novo |
 
 ## 3. Requisitos funcionais
@@ -162,7 +162,7 @@ Estado:
 | RNF-F03 Modo legendas em ≤ 5 s | Revisão; painel | O erro da voz passa logo à faixa do modo legendas, sem perder a pergunta | Cumprido |
 | RNF-F04 2 novas tentativas, 1 s e 3 s | Revisão (`ia.js`), e2e | Conforme | Cumprido |
 | RNF-F05 Relatório pendente gerado depois | e2e fase 3 | "Tentar novamente" e geração ao abrir a aplicação | Cumprido |
-| RNF-F06 Disponibilidade ≥ 99 % de 26 nov a 3 dez | Monitorização | O site e os dados ficam no Netlify e no Supabase. A IA só funciona com o computador do João ligado; sem ele, a app passa às perguntas base | Em parte |
+| RNF-F06 Disponibilidade ≥ 99 % de 26 nov a 3 dez | Monitorização | O site e os dados ficam no Netlify e no Supabase. A IA só funciona com o computador que serve a IA ligado; sem ele, a app passa às perguntas base | Em parte |
 | RNF-F07 Erro de palavras ≤ 15 % (pt) e ≤ 20 % (en) | 20 respostas de referência | - | Por medir |
 | RNF-U01 a RNF-U04 | Testes de usabilidade | `docs/11_testes_usabilidade.md` | Por medir |
 | RNF-U05 Cada erro diz o problema e o que fazer | Revisão dos estados de erro | Todas as faixas e estados de erro têm uma ação ("Tentar novamente", "Usar perguntas base", "Enviar agora"...) | Cumprido (confirmar em T6) |
@@ -284,8 +284,8 @@ A sessão 10 demorou mais (seguimento 25,3 s e relatório 40,7 s) porque um proc
 
 | Medida | Requisitos | Quem | Quando |
 |---|---|---|---|
-| Corrida completa de 30 sessões com o prompt v7 (só 4 sessões medidas a 3 dez, `docs/14_revisao_medicao_ia.md`, secção 9) | RNF-U07 | João | Antes dos testes com utilizadores, se houver tempo |
-| Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Vasco | Depois de publicar |
-| Erro de palavras em 20 respostas | RNF-F07 | Vasco | Com os testes |
+| Corrida completa de 30 sessões com o prompt v7 (só 4 sessões medidas a 3 dez, `docs/14_revisao_medicao_ia.md`, secção 9) | RNF-U07 | Grupo | Antes dos testes com utilizadores, se houver tempo |
+| Voz, câmara e olhar em telemóveis Android e iPhone; texto a 200 %; abertura com 4G | RF-13, RF-18, RNF-A04, RNF-C01, RNF-D05, RNF-P01 | Grupo | Depois de publicar |
+| Erro de palavras em 20 respostas | RNF-F07 | Grupo | Com os testes |
 | Testes com 5 utilizadores | RNF-U01 a RNF-U05 | Grupo | Até 3 de dezembro |
-| Limite de criação de contas no Supabase publicado (HTTPS e região UE já confirmados a 3 dez) | RNF-S08 | João | Depois de publicar |
+| Limite de criação de contas no Supabase publicado (HTTPS e região UE já confirmados a 3 dez) | RNF-S08 | Grupo | Depois de publicar |

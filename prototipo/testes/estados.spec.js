@@ -6,7 +6,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const { abrir, tel, painel, esperarEcra, estado, esperarOuvir } = require('./apoio');
 
-const PASTA = path.join(__dirname, '..', 'docs', 'capturas_prototipo');
+const PASTA = path.join(__dirname, '..', '..', 'docs', 'capturas_prototipo');
 
 async function verificarECapturar(page, nome, erros) {
   // espera que terminem as animações finitas (transições entre ecrãs)
