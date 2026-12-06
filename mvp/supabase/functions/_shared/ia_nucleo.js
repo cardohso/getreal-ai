@@ -475,20 +475,49 @@ function repararMas(t) {
     .replace(/,?\s+mas\s+(evit\p{L}*)\s+((?:\p{L}+\s+)?palavras de preenchimento)/giu, ' e $1 $2')
     .replace(/,?\s+but\s+(avoid\p{L}*)\s+((?:\p{L}+\s+)?filler words?)/giu, ' and $1 $2');
 }
+/* "Respondeste a perguntas importantes sem resposta" (medição v9): o sentido está certo, a forma contradiz-se */
+const ARTIGO_PREP = { 'a': '', 'à': 'a ', 'às': 'as ', 'ao': 'o ', 'aos': 'os ' };
+function repararSemResposta(t) {
+  return String(t)
+    .replace(/(?<![\p{L}])(respond(?:este|eu|i))\s+(a|à|às|ao|aos)\s+([^,.;]*?)\s+sem\s+(?:dar\s+(?:uma\s+|qualquer\s+)?)?respostas?(?![\p{L}])/giu, function (_m, verbo, prep, resto) {
+      return (verbo[0] === 'R' ? 'Deixaste ' : 'deixaste ') + ARTIGO_PREP[prep.toLowerCase()] + resto + ' sem resposta';
+    })
+    .replace(/(?<![\p{L}])(you\s+)?answered\s+([^,.;]*?)\s+without\s+(?:giving\s+)?(?:an?\s+)?answers?(?![\p{L}])/giu, function (_m, you, resto) {
+      return (you ? (you[0] === 'Y' ? 'You' : 'you') + ' left ' : 'left ') + resto + ' unanswered';
+    });
+}
+/* Aspeto a melhorar que contraria a explicação da clareza: "evita frases curtas" quando a clareza elogia frases curtas
+   e diretas (medição v9). Sai o "curtas" quando há outro defeito na frase ("evitando frases curtas e ambíguas") */
+const ELOGIO_CURTAS = /frases curtas(,| e) (diretas|claras)|short(,| and) (clear|direct) (sentences|answers)/iu;
+const CONTRA_CURTAS = /(?<![\p{L}])(evit\p{L}*|avoid\p{L}*)\s+(?:as\s+)?(frases|respostas|sentences|answers)\s+(curtas|short)(?![\p{L}])/iu;
+function repararCurtas(t) {
+  return String(t)
+    .replace(/((?:evit\p{L}*)\s+(?:as\s+)?(?:frases|respostas)\s+)curtas\s+(?:e|ou)\s+/giu, '$1')
+    .replace(/((?:evit\p{L}*)\s+(?:as\s+)?(?:frases|respostas)\s+)(\p{L}+)\s+(?:e|ou)\s+curtas(?![\p{L}])/giu, '$1$2')
+    .replace(/((?:avoid\p{L}*)\s+)short\s+(?:and|or)\s+/giu, '$1');
+}
 const QUALIDADE_DEPOIS_DE_MAS = /(?<![\p{L}])(mas|but)(?![\p{L}])[^.]*?(?<![\p{L}])(evit\p{L}*|poucas|nenhumas?|sem|avoid\p{L}*|few|no|minimal)\s+(\p{L}+\s+)?(palavras de preenchimento|filler words?)/iu;
 const POUCAS_COMO_PROBLEMA = /(?<![\p{L}])(poucas|nenhumas?|few|minimal)\s+(palavras de preenchimento|filler words?)[^.]*(o que|pode|dificult|hesita|limit|which|may|might)/iu;
 const NAO_RESPONDEU_SEGUIMENTO = /(?<![\p{L}])(n[aã]o\s+(respond\p{L}*|deste resposta)|did not (respond|answer)|didn'?t (respond|answer))[^.]*(seguimento|follow-?up)/iu;
-function incoerencia(frase, f) {
+const DEIXOU_SEGUIMENTO = /(?<![\p{L}])(deix\p{L}*[^.]*(seguimento)[^.]*sem resposta|left[^.]*follow-?up[^.]*unanswered)/iu;
+const DEIXOU_SEM_RESPOSTA = /(?<![\p{L}])(deix\p{L}*[^.]*sem resposta|left[^.]*unanswered)/iu;
+function incoerencia(frase, f, tipo) {
   if (SEM_AUDIO.test(frase)) return 'comenta ritmo ou voz, que a transcrição não mostra';
   if (QUALIDADE_DEPOIS_DE_MAS.test(frase)) return 'põe uma qualidade depois de "mas"';
   if (POUCAS_COMO_PROBLEMA.test(frase)) return 'trata poucas palavras de preenchimento como um problema';
+  if (f.seguimentosRespondidos > 0 && DEIXOU_SEGUIMENTO.test(frase)) return 'diz que deixou o seguimento sem resposta, mas a transcrição tem a resposta';
+  if (f.semResposta === 0 && DEIXOU_SEM_RESPOSTA.test(frase)) return 'diz que deixou perguntas sem resposta, mas todas têm resposta';
+  if (tipo === 'a melhorar' && f.elogioCurtas && CONTRA_CURTAS.test(frase)) return 'contraria a explicação da clareza, que elogia as frases curtas e diretas';
   if (f.seguimentosRespondidos > 0 && NAO_RESPONDEU_SEGUIMENTO.test(frase)) return 'diz que não respondeu ao seguimento, mas a transcrição tem a resposta';
   return null;
 }
+function contexto(res, d) {
+  return Object.assign(factos(d), { elogioCurtas: res.parametros.some(function (p) { return ELOGIO_CURTAS.test(p.explicacao); }) });
+}
 function incoerencias(res, d) {
-  const f = factos(d);
+  const f = contexto(res, d);
   return res.parametros.map(function (p) { return { frase: p.explicacao, motivo: incoerencia(p.explicacao, f) }; })
-    .concat(res.observacoes.map(function (o) { return { frase: o.texto, motivo: incoerencia(o.texto, f) }; }))
+    .concat(res.observacoes.map(function (o) { return { frase: o.texto, motivo: incoerencia(o.texto, f, o.tipo) }; }))
     .filter(function (x) { return x.motivo; });
 }
 /* Último recurso, se nem o segundo pedido vier coerente: a explicação passa a uma frase neutra a partir da nota
@@ -508,14 +537,14 @@ const NEUTRAS = {
   }
 };
 function sanear(res, d) {
-  const f = factos(d);
+  const f = contexto(res, d);
   const tx = NEUTRAS[idiomaDe(d)];
   res.parametros.forEach(function (p) {
     if (incoerencia(p.explicacao, f)) p.explicacao = tx[p.parametro][p.nota <= 4 ? 0 : p.nota <= 7 ? 1 : 2];
   });
   ['ponto forte', 'a melhorar'].forEach(function (tipo) {
     const doTipo = res.observacoes.filter(function (o) { return o.tipo === tipo; });
-    const boas = doTipo.filter(function (o) { return !incoerencia(o.texto, f); });
+    const boas = doTipo.filter(function (o) { return !incoerencia(o.texto, f, o.tipo); });
     if (boas.length === doTipo.length) return;
     res.observacoes = res.observacoes.filter(function (o) { return o.tipo !== tipo || boas.indexOf(o) >= 0; });
     if (!boas.length) {
@@ -529,7 +558,7 @@ function validarRelatorio(r, d) {
   const olhar = d.olharMedido === true;
   // Q11 (medição de 3 dez): num relatório em inglês, uma frase que o modelo escreveu em português fica pelo menos em "tu"
   const PT_FRASE = /(?<![\p{L}])(tu|não|deste|foste|respostas|o que|também)(?![\p{L}])/iu;
-  const rel = function (t, conselho) { t = repararMas(t); return idiomaDe(d) === 'en' && !PT_FRASE.test(t) ? t : relatorioTu(t, conselho); };
+  const rel = function (t, conselho) { t = repararMas(t); return repararSemResposta(idiomaDe(d) === 'en' && !PT_FRASE.test(t) ? t : relatorioTu(t, conselho)); };
   const esperados = olhar ? PARAMETROS : PARAMETROS.slice(1);
   const parametros = [];
   esperados.forEach(function (nome) {
@@ -563,7 +592,12 @@ function validarRelatorio(r, d) {
     });
     if (!quantos) throw new ErroIA('relatório sem ' + (par[0] === 'ponto forte' ? 'pontos fortes' : 'aspetos a melhorar'));
   });
-  return { parametros: parametros, observacoes: observacoes, proximoPasso: filtrar(rel(fala(r.proximoPasso, 400), true), true) };
+  let proximoPasso = filtrar(rel(fala(r.proximoPasso, 400), true), true);
+  if (parametros.some(function (p) { return ELOGIO_CURTAS.test(p.explicacao); })) {
+    observacoes.forEach(function (o) { if (o.tipo === 'a melhorar') o.texto = repararCurtas(o.texto); });
+    proximoPasso = repararCurtas(proximoPasso);
+  }
+  return { parametros: parametros, observacoes: observacoes, proximoPasso: proximoPasso };
 }
 
 /* ---------------------------------------------------------------------

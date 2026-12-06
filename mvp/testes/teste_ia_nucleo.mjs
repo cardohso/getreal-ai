@@ -100,6 +100,27 @@ cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, p
 r = await tratarPedido(cli, pedidoSeg);
 ok(cli.pedidos.length === 1 && r.corpo.resultado.parametros.find((x) => x.parametro === 'clareza').explicacao === 'Usaste frases curtas e diretas, com poucas palavras de preenchimento.', 'v9: "mas" antes de uma qualidade é retirado, sem pedir o relatório de novo');
 
+// "Respondeste a ... sem resposta" passa a "Deixaste ... sem resposta"
+const semRespTodas = [...perguntas, { codigo: 'P4', tipo: 'principal', texto: 'E sob pressão?', resposta: '', duracaoSegundos: 8 }, { codigo: 'P5', tipo: 'principal', texto: 'Um erro?', resposta: '', duracaoSegundos: 8 }];
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, aMelhorar: [{ ...j.aMelhorar[0], texto: 'Respondeu a duas perguntas sem dar resposta, o que pode parecer falta de preparação.' }, j.aMelhorar[1]] } : j });
+r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, perguntas: semRespTodas } });
+ok(cli.pedidos.length === 1 && r.corpo.resultado.observacoes.some((o) => o.texto === 'Deixaste duas perguntas sem resposta, o que pode parecer falta de preparação.'), 'v9: "Respondeu a duas perguntas sem dar resposta" passa a "Deixaste duas perguntas sem resposta"');
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, aMelhorar: [{ ...j.aMelhorar[0], texto: 'Respondeste a perguntas importantes sem resposta.' }, j.aMelhorar[1]] } : j });
+r = await tratarPedido(cli, pedidoSeg);
+ok(cli.pedidos.length === 2 && !/sem resposta/.test(JSON.stringify(r.corpo.resultado.observacoes)), 'v9: dizer que deixou perguntas sem resposta, quando todas têm resposta, é contradição');
+
+// Aspeto a melhorar contra a explicação da clareza
+const elogioCurtas = (texto) => (j, req) => req.includes('parametros') ? { ...j, parametros: j.parametros.map((x) => x.parametro === 'clareza' ? { ...x, explicacao: 'Usaste frases curtas e diretas.' } : x), aMelhorar: [{ ...j.aMelhorar[0], texto }, j.aMelhorar[1]] } : j;
+cli = clienteFalso({ alterar: elogioCurtas('Aumenta a clareza das respostas, evitando frases curtas e ambíguas.') });
+r = await tratarPedido(cli, pedidoSeg);
+ok(cli.pedidos.length === 1 && r.corpo.resultado.observacoes.some((o) => o.texto === 'Aumenta a clareza das respostas, evitando frases ambíguas.'), 'v9: "evitando frases curtas e ambíguas" perde o "curtas" quando a clareza elogia frases curtas');
+cli = clienteFalso({ alterar: elogioCurtas('Evita frases curtas.') });
+r = await tratarPedido(cli, pedidoSeg);
+ok(cli.pedidos.length === 2 && !r.corpo.resultado.observacoes.some((o) => o.tipo === 'a melhorar' && /frases curtas/.test(o.texto)), 'v9: "Evita frases curtas" com a clareza a elogiá-las é contradição');
+cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, aMelhorar: [{ ...j.aMelhorar[0], texto: 'Evita frases curtas e ambíguas.' }, j.aMelhorar[1]] } : j });
+r = await tratarPedido(cli, pedidoSeg);
+ok(cli.pedidos.length === 1 && r.corpo.resultado.observacoes.some((o) => o.texto === 'Evita frases curtas e ambíguas.'), 'v9: sem elogio às frases curtas, o conselho fica igual');
+
 // Inglês: o mesmo controlo, com frases neutras em inglês
 cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, parametros: j.parametros.map((x) => ({ ...x, explicacao: 'Good speaking pace, but few filler words.' })) } : j });
 r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, idioma: 'en' } });
