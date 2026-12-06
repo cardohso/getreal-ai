@@ -1,0 +1,539 @@
+{
+  "modelo": "qwen3:8b",
+  "modo": "relatorio",
+  "versaoPrompt": "v9-2026-12-05",
+  "data": "2026-12-06",
+  "origem": "guiões de latencia_2026-12-03_v8.json; \"brutos\" é a resposta do modelo antes da validação",
+  "registos": [
+    {
+      "n": 1,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 32408,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usa frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas não seguem a estrutura situação, ação, resultado.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 5,\n      \"explicacao\": \"Respondeu à pergunta de seguimento, mas com pouca profundidade.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de conflito em grupo.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Foi coerente ao falar sobre o seu percurso profissional e motivação.\",\n      \"excerto\": \"Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor como lidaria com pressão e situações técnicas complexas.\",\n      \"excerto\": \"Acho que sou meio desorganizado, mas estou a trabalhar nisso.\"\n    },\n    {\n      \"texto\": \"Respondeu a algumas perguntas, mas deixou outras sem resposta.\",\n      \"excerto\": \"\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para responder a perguntas técnicas e a perguntas de seguimento com mais detalhe e estrutura.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usa frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas não seguem a estrutura situação, ação, resultado."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento, mas com pouca profundidade."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Foi coerente ao falar sobre o seu percurso profissional e motivação.",
+            "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como lidaria com pressão e situações técnicas complexas.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Respondeste a algumas perguntas, mas deixaste outras sem resposta.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para responder a perguntas técnicas e a perguntas de seguimento com mais detalhe e estrutura."
+      }
+    },
+    {
+      "n": 2,
+      "idioma": "pt",
+      "nivel": "Média",
+      "chamadas": 1,
+      "ms": 24899,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usou frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas não seguem situação, ação e resultado.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"Respondeu à pergunta de seguimento, mas com pouca profundidade.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto sobre um conflito em equipa.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Mencionaste o interesse na empresa e a vontade de aprender.\",\n      \"excerto\": \"Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor como lidaste com um erro num projeto.\",\n      \"excerto\": \"Acho que sou meio desorganizado, mas estou a trabalhar nisso.\"\n    },\n    {\n      \"texto\": \"Respondeu a perguntas com silêncio prolongado e sem dar resposta.\",\n      \"excerto\": \"\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para responder com mais clareza e estrutura, especialmente em situações de pressão.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas não seguem situação, ação e resultado."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste à pergunta de seguimento, mas com pouca profundidade."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto sobre um conflito em equipa.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste o interesse na empresa e a vontade de aprender.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como lidaste com um erro num projeto.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Deixaste perguntas com silêncio prolongado e sem resposta.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para responder com mais clareza e estrutura, especialmente em situações de pressão."
+      }
+    },
+    {
+      "n": 3,
+      "idioma": "pt",
+      "nivel": "Alta",
+      "chamadas": 1,
+      "ms": 25082,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usou frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas faltam situação, ação e resultado claros.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"Respondeu ao seguimento, mas com pouca coerência e falta de detalhe.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto sobre um conflito em grupo no projeto da faculdade.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Manifestou interesse pela empresa e pela oportunidade de aprendizagem.\",\n      \"excerto\": \"Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Treina para fornecer mais detalhe nas respostas, explicando a situação, a ação e o resultado.\",\n      \"excerto\": \"\"\n    },\n    {\n      \"texto\": \"Treina para responder a perguntas de seguimento com mais clareza e coerência.\",\n      \"excerto\": \"\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para responder a perguntas de seguimento com mais clareza e detalhe.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltam situação, ação e resultado claros."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste ao seguimento, mas com pouca coerência e falta de detalhe."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto sobre um conflito em grupo no projeto da faculdade.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Manifestou interesse pela empresa e pela oportunidade de aprendizagem.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Treina para fornecer mais detalhe nas respostas, explicando a situação, a ação e o resultado.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Treina para responder a perguntas de seguimento com mais clareza e coerência.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para responder a perguntas de seguimento com mais clareza e detalhe."
+      }
+    },
+    {
+      "n": 4,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 26875,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usou frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas faltam situação, ação e resultado claros.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"Respondeu à pergunta de seguimento, mas sem profundidade ou coerência.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de conflito em equipa.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Mencionou interesse pela empresa e motivação para aprender.\",\n      \"excerto\": \"Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor como organizas para cumprir prazos, com situação, ação e resultado.\",\n      \"excerto\": \"Acho que sou meio desorganizado, mas estou a trabalhar nisso.\"\n    },\n    {\n      \"texto\": \"Responde às perguntas de seguimento com mais detalhe e coerência.\",\n      \"excerto\": \"Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria.\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para dar exemplos mais concretos e estruturar melhor as respostas com situação, ação e resultado.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltam situação, ação e resultado claros."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste à pergunta de seguimento, mas sem profundidade ou coerência."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em equipa.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste interesse pela empresa e motivação para aprender.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como organizas para cumprir prazos, com situação, ação e resultado.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde às perguntas de seguimento com mais detalhe e coerência.",
+            "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+          }
+        ],
+        "proximoPasso": "Treina para dar exemplos mais concretos e estruturar melhor as respostas com situação, ação e resultado."
+      }
+    },
+    {
+      "n": 5,
+      "idioma": "pt",
+      "nivel": "Média",
+      "chamadas": 1,
+      "ms": 26879,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usaste frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Mencionaste situações, mas faltou ação e resultado em algumas respostas.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"Respondeste ao seguimento, mas a resposta foi pouco detalhada e sem clareza.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de conflito em grupo.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Mencionaste interesse pela empresa e motivação para aprender.\",\n      \"excerto\": \"Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor como lidaste com a situação, com mais detalhes e clareza.\",\n      \"excerto\": \"Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria.\"\n    },\n    {\n      \"texto\": \"Responde às perguntas de seguimento com mais profundidade e exemplos concretos.\",\n      \"excerto\": \"Claro. Pode contar-me mais sobre o que fez na situação que mencionou?\"\n    }\n  ],\n  \"proximoPasso\": \"Treina responder com mais detalhe e estrutura, explicando claramente ações e resultados em cada resposta.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Mencionaste situações, mas faltou ação e resultado em algumas respostas."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste ao seguimento, mas a resposta foi pouco detalhada e sem clareza."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste interesse pela empresa e motivação para aprender.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como lidaste com a situação, com mais detalhes e clareza.",
+            "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde às perguntas de seguimento com mais profundidade e exemplos concretos.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina responder com mais detalhe e estrutura, explicando claramente ações e resultados em cada resposta."
+      }
+    },
+    {
+      "n": 6,
+      "idioma": "en",
+      "nivel": "Alta",
+      "chamadas": 1,
+      "ms": 23704,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"You used clear sentences but included some filler words like 'I think' and 'I am'.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"You provided some context but lacked a clear action and result in most answers.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"You answered the follow-up question but did not expand on the situation or provide a specific example.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"You mentioned your recent degree and internship, which shows you have relevant experience.\",\n      \"excerto\": \"I finished my degree this year. I did a three-month internship and I like learning new things.\"\n    },\n    {\n      \"texto\": \"You demonstrated problem-solving skills by explaining how you resolved a team conflict.\",\n      \"excerto\": \"In a university project a teammate was not doing his part. I talked to him, we split the tasks differently and delivered on time.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"You should provide more specific examples and use the situation-action-result structure to make your answers more impactful.\",\n      \"excerto\": \"\"\n    },\n    {\n      \"texto\": \"You need to answer all questions fully and avoid leaving the interviewer waiting for a response.\",\n      \"excerto\": \"\"\n    }\n  ],\n  \"proximoPasso\": \"Practice structuring your answers with a clear situation, action, and result. Make sure to answer all questions completely and avoid leaving gaps.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "You used clear sentences but included some filler words like 'I think' and 'I am'."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "You provided some context but lacked a clear action and result in most answers."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "You answered the follow-up question but did not expand on the situation or provide a specific example."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "You mentioned your recent degree and internship, which shows you have relevant experience.",
+            "excerto": "I finished my degree this year. I did a three-month internship and I like learning new things."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "You demonstrated problem-solving skills by explaining how you resolved a team conflict.",
+            "excerto": "In a university project a teammate was not doing his part. I talked to him, we split the tasks differently and delivered on time."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "You should provide more specific examples and use the situation-action-result structure to make your answers more impactful.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "You need to answer all questions fully and avoid leaving the interviewer waiting for a response.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Practice structuring your answers with a clear situation, action, and result. Make sure to answer all questions completely and avoid leaving gaps."
+      }
+    },
+    {
+      "n": 7,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 26014,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 5,\n      \"explicacao\": \"Usou frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 4,\n      \"explicacao\": \"Muitas respostas não seguem situação, ação e resultado.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 5,\n      \"explicacao\": \"Respondeu à pergunta de seguimento com uma resposta coerente.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de problemas em grupo.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Foi claro ao mencionar o interesse na empresa.\",\n      \"excerto\": \"Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor como lidarias com um erro crítico, evitando frases como 'sou meio desorganizado'.\",\n      \"excerto\": \"Acho que sou meio desorganizado, mas estou a trabalhar nisso.\"\n    },\n    {\n      \"texto\": \"Não respondeu a duas perguntas, o que pode parecer desinteresse ou falta de preparação.\",\n      \"excerto\": \"\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para responder com mais clareza e estrutura, e evita deixar perguntas sem resposta.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 5,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 4,
+            "explicacao": "Muitas respostas não seguem situação, ação e resultado."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento com uma resposta coerente."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de problemas em grupo.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Foi claro ao mencionar o interesse na empresa.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor como lidarias com um erro crítico, evitando frases como 'sou meio desorganizado'.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Não respondeste a duas perguntas, o que pode parecer desinteresse ou falta de preparação.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para responder com mais clareza e estrutura, e evita deixar perguntas sem resposta."
+      }
+    },
+    {
+      "n": 8,
+      "idioma": "pt",
+      "nivel": "Média",
+      "chamadas": 1,
+      "ms": 25618,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usa frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas não seguem situação, ação e resultado.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 5,\n      \"explicacao\": \"Respondeu à pergunta de seguimento, mas com pouca profundidade.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de problemas em grupo.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Mantive uma resposta direta e clara sobre o interesse na vaga.\",\n      \"excerto\": \"Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor os teus pensamentos e justifica as tuas ações.\",\n      \"excerto\": \"Acho que sou meio desorganizado, mas estou a trabalhar nisso.\"\n    },\n    {\n      \"texto\": \"Responde às perguntas de seguimento com mais detalhe e profundidade.\",\n      \"excerto\": \"Não sei bem o que mudaria.\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para explicar melhor os teus pensamentos e justificar as tuas ações com mais detalhe.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usa frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas não seguem situação, ação e resultado."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 5,
+            "explicacao": "Respondeste à pergunta de seguimento, mas com pouca profundidade."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de problemas em grupo.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mantiveste uma resposta direta e clara sobre o interesse na vaga.",
+            "excerto": "Candidatei-me porque a empresa é conhecida e acho que posso aprender muito aqui."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor os teus pensamentos e justifica as tuas ações.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde às perguntas de seguimento com mais detalhe e profundidade.",
+            "excerto": "Não sei bem o que mudaria."
+          }
+        ],
+        "proximoPasso": "Treina para explicar melhor os teus pensamentos e justificar as tuas ações com mais detalhe."
+      }
+    },
+    {
+      "n": 9,
+      "idioma": "pt",
+      "nivel": "Alta",
+      "chamadas": 1,
+      "ms": 25783,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usou frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas não seguem a estrutura situação, ação, resultado.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"Respondeu à pergunta de seguimento com uma resposta vaga e sem desenvolvimento.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de conflito em grupo no projeto da faculdade.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    },\n    {\n      \"texto\": \"Mencionou que está a trabalhar em melhorar a sua organização.\",\n      \"excerto\": \"Acho que sou meio desorganizado, mas estou a trabalhar nisso.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Explica melhor as situações com uma estrutura clara e com mais detalhes.\",\n      \"excerto\": \"\"\n    },\n    {\n      \"texto\": \"Responde às perguntas de seguimento com mais desenvolvimento e clareza.\",\n      \"excerto\": \"\"\n    }\n  ],\n  \"proximoPasso\": \"Treina para estruturar melhor as respostas com situação, ação e resultado e a responder com mais detalhe às perguntas de seguimento.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas não seguem a estrutura situação, ação, resultado."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste à pergunta de seguimento com uma resposta vaga e sem desenvolvimento."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em grupo no projeto da faculdade.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Mencionaste que está a trabalhar em melhorar a sua organização.",
+            "excerto": "Acho que sou meio desorganizado, mas estou a trabalhar nisso."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Explica melhor as situações com uma estrutura clara e com mais detalhes.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Responde às perguntas de seguimento com mais desenvolvimento e clareza.",
+            "excerto": ""
+          }
+        ],
+        "proximoPasso": "Treina para estruturar melhor as respostas com situação, ação e resultado e a responder com mais detalhe às perguntas de seguimento."
+      }
+    },
+    {
+      "n": 10,
+      "idioma": "pt",
+      "nivel": "Baixa",
+      "chamadas": 1,
+      "ms": 27307,
+      "estado": 200,
+      "brutos": [
+        "{\n  \"parametros\": [\n    {\n      \"parametro\": \"clareza\",\n      \"nota\": 6,\n      \"explicacao\": \"Usou frases curtas e diretas, mas com poucas palavras de preenchimento.\"\n    },\n    {\n      \"parametro\": \"estrutura das respostas\",\n      \"nota\": 5,\n      \"explicacao\": \"Muitas respostas faltam situação, ação e resultado claros.\"\n    },\n    {\n      \"parametro\": \"resposta a seguimentos\",\n      \"nota\": 4,\n      \"explicacao\": \"Respondeu ao seguimento, mas sem detalhe ou coerência com a resposta anterior.\"\n    }\n  ],\n  \"pontosFortes\": [\n    {\n      \"texto\": \"Foi claro e direto nas respostas, sem palavras de preenchimento excessivas.\",\n      \"excerto\": \"Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas.\"\n    },\n    {\n      \"texto\": \"Deste um exemplo concreto de resolução de conflito em equipa.\",\n      \"excerto\": \"No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo.\"\n    }\n  ],\n  \"aMelhorar\": [\n    {\n      \"texto\": \"Treina a estrutura das respostas, incluindo situação, ação e resultado.\",\n      \"excerto\": \"\"\n    },\n    {\n      \"texto\": \"Melhora a clareza e a profundidade nas respostas, especialmente nas perguntas de seguimento.\",\n      \"excerto\": \"Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria.\"\n    }\n  ],\n  \"proximoPasso\": \"Treina a estrutura das respostas e a profundidade nas respostas, especialmente nas perguntas de seguimento.\"\n}"
+      ],
+      "novo": {
+        "parametros": [
+          {
+            "parametro": "clareza",
+            "nota": 6,
+            "explicacao": "Usaste frases curtas e diretas, com poucas palavras de preenchimento."
+          },
+          {
+            "parametro": "estrutura das respostas",
+            "nota": 5,
+            "explicacao": "Muitas respostas faltam situação, ação e resultado claros."
+          },
+          {
+            "parametro": "resposta a seguimentos",
+            "nota": 4,
+            "explicacao": "Respondeste ao seguimento, mas sem detalhe ou coerência com a resposta anterior."
+          }
+        ],
+        "observacoes": [
+          {
+            "tipo": "ponto forte",
+            "texto": "Foi claro e direto nas respostas, sem palavras de preenchimento excessivas.",
+            "excerto": "Sou o João, acabei a licenciatura este ano. Fiz um estágio de três meses e gosto de aprender coisas novas."
+          },
+          {
+            "tipo": "ponto forte",
+            "texto": "Deste um exemplo concreto de resolução de conflito em equipa.",
+            "excerto": "No projeto da faculdade um colega não fazia a parte dele. Falei com ele, distribuímos as tarefas de outra forma e entregámos a tempo."
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Treina a estrutura das respostas, incluindo situação, ação e resultado.",
+            "excerto": ""
+          },
+          {
+            "tipo": "a melhorar",
+            "texto": "Melhora a clareza e a profundidade nas respostas, especialmente nas perguntas de seguimento.",
+            "excerto": "Eu fiquei com a parte maior, mas correu bem. Não sei bem o que mudaria."
+          }
+        ],
+        "proximoPasso": "Treina a estrutura das respostas e a profundidade nas respostas, especialmente nas perguntas de seguimento."
+      }
+    }
+  ]
+}

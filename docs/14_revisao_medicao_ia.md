@@ -176,4 +176,8 @@ A aplicação também verifica: se uma explicação ou observação ainda tiver 
 - "Respondeste a perguntas importantes sem resposta" ou "Respondeu a duas perguntas sem dar resposta": passa a "Deixaste ... sem resposta" (também em inglês, "You left ... unanswered"). Se todas as perguntas tiverem resposta, ou se a frase falar do seguimento e o seguimento tiver resposta, conta como contradição (segunda chamada e, se continuar, a frase sai).
 - Aspeto a melhorar que contraria a clareza ("evitando frases curtas e ambíguas" quando a clareza diz "Usaste frases curtas e diretas"): sai o "curtas" ("evitando frases ambíguas"). Se a frase só disser "Evita frases curtas", conta como contradição. Sem esse elogio na clareza, o conselho fica igual.
 
-Verificação: 16 testes novos no núcleo (prompt, segunda chamada, frases neutras, reparação do "mas", "Deixaste ... sem resposta", conselho contra a clareza, seguimento sem resposta, inglês). As duas reparações de 6 dez ainda não foram medidas com o modelo real.
+Verificação: 16 testes novos no núcleo (prompt, segunda chamada, frases neutras, reparação do "mas", "Deixaste ... sem resposta", conselho contra a clareza, seguimento sem resposta, inglês).
+
+**Medição de 6 dez com o `qwen3:8b`** (os mesmos 10 guiões, `docs/medicao_ia/relatorio_2026-12-06_v9.json`, com a resposta do modelo antes da validação): os 10 relatórios saíram numa só chamada, em 24 a 32 s. O "mas com poucas palavras de preenchimento" apareceu em 9 e foi reparado nos 9. "Respondeu a perguntas com silêncio prolongado e sem dar resposta" apareceu em 1 e passou a "Deixaste perguntas com silêncio prolongado e sem resposta". O conselho contra as frases curtas não apareceu nesta corrida: essa reparação está verificada só pelos testes automáticos.
+
+**Continua por corrigir:** algumas frases ainda saem na 3.ª pessoa ("Foi claro ao mencionar...", "Manifestou interesse", "Usa frases curtas") ou misturam "tu" com "a sua".
