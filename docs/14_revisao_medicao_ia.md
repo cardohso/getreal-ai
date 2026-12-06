@@ -180,4 +180,10 @@ Verificação: 16 testes novos no núcleo (prompt, segunda chamada, frases neutr
 
 **Medição de 6 dez com o `qwen3:8b`** (os mesmos 10 guiões, `docs/medicao_ia/relatorio_2026-12-06_v9.json`, com a resposta do modelo antes da validação): os 10 relatórios saíram numa só chamada, em 24 a 32 s. O "mas com poucas palavras de preenchimento" apareceu em 9 e foi reparado nos 9. "Respondeu a perguntas com silêncio prolongado e sem dar resposta" apareceu em 1 e passou a "Deixaste perguntas com silêncio prolongado e sem resposta". O conselho contra as frases curtas não apareceu nesta corrida: essa reparação está verificada só pelos testes automáticos.
 
-**Continua por corrigir:** algumas frases ainda saem na 3.ª pessoa ("Foi claro ao mencionar...", "Manifestou interesse", "Usa frases curtas") ou misturam "tu" com "a sua".
+**Q14, frases que não estavam em "tu" (6 dez 2026):** a validação passa também a "tu":
+- "Foi claro", "Foi coerente" (passa a "Foste"; "Foi uma resposta curta" fica igual) e "Manifestou";
+- o presente nas descrições ("Usa frases curtas" passa a "Usas frases curtas"); nos conselhos "Usa" é um imperativo e fica igual;
+- verbos dentro da frase ("como lidou", "como lidaria", "como se organiza", "que está a trabalhar", "que acha que pode");
+- "o seu" e "a sua", exceto se a frase já falou da empresa, da equipa ou de outra pessoa ("interesse na empresa e na sua cultura"). As citações não mudam.
+
+Verificação: 17 testes novos no núcleo e as 856 frases diferentes dos relatórios gravados passadas pela conversão antiga e pela nova, sem chamar o modelo: 35 mudam. A leitura dessas mudanças apanhou conversões erradas numa primeira versão ("o que fez as respostas parecerem" passava a "o que fizeste"), já corrigidas e com teste. São listas de verbos e expressões: uma forma que o modelo ainda não tenha escrito pode escapar.

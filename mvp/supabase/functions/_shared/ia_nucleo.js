@@ -339,7 +339,7 @@ function ptPortugal(t) {
 const PRETERITO = { deu: 'deste', fez: 'fizeste', foi: 'foste', teve: 'tiveste', disse: 'disseste', esteve: 'estiveste', pôs: 'puseste', soube: 'soubeste', quis: 'quiseste', manteve: 'mantiveste', mantive: 'mantiveste', propôs: 'propuseste' };
 /* Q13 (medição de 3 dez, prompt v8): verbos no pretérito na 3.ª ou na 1.ª pessoa no início de uma frase do relatório
    ("Mencionou interesse", "Mantive"). Só estes verbos, porque outros ("Faltou resultado", "Foi uma resposta curta") podem não ter o candidato como sujeito */
-const VERBOS_CANDIDATO = new Set(['mencionou', 'mostrou', 'demonstrou', 'deu', 'manteve', 'mantive', 'explicou', 'falou', 'usou', 'utilizou', 'referiu', 'descreveu', 'apresentou', 'revelou', 'conseguiu', 'soube', 'tentou', 'partilhou', 'respondeu', 'reconheceu', 'identificou', 'admitiu', 'destacou', 'indicou', 'expressou', 'evidenciou', 'deixou', 'abordou', 'assumiu', 'propôs']);
+const VERBOS_CANDIDATO = new Set(['mencionou', 'mostrou', 'demonstrou', 'deu', 'manteve', 'mantive', 'explicou', 'falou', 'usou', 'utilizou', 'referiu', 'descreveu', 'apresentou', 'revelou', 'conseguiu', 'soube', 'tentou', 'partilhou', 'respondeu', 'reconheceu', 'identificou', 'admitiu', 'destacou', 'indicou', 'expressou', 'evidenciou', 'deixou', 'abordou', 'assumiu', 'propôs', 'manifestou']);
 function preteritoTu(v) {
   const x = v.toLowerCase();
   if (PRETERITO[x]) return PRETERITO[x];
@@ -349,8 +349,51 @@ function preteritoTu(v) {
   return x;
 }
 const IMPERATIVO = { pratique: 'pratica', treine: 'treina', prepare: 'prepara', evite: 'evita', estruture: 'estrutura', responda: 'responde', use: 'usa', utilize: 'utiliza', foque: 'foca', organize: 'organiza', desenvolva: 'desenvolve', explique: 'explica', inclua: 'inclui', tente: 'tenta', procure: 'procura', mantenha: 'mantém', aumente: 'aumenta', reduza: 'reduz', melhore: 'melhora', dê: 'dá', faça: 'faz', mostre: 'mostra', apresente: 'apresenta', concentre: 'concentra', trabalhe: 'trabalha', reforce: 'reforça' };
+/*
+ * Q14 (medição de 6 dez, prompt v9): o resto do que ainda saía na 3.ª pessoa.
+ * Presente ("Usa frases curtas", "Fala com clareza, mas usa...") só em descrições e na 1.ª frase: num conselho "Usa" é um imperativo e está certo.
+ */
+const PRESENTE = { usa: 'usas', utiliza: 'utilizas', fala: 'falas', responde: 'respondes', mostra: 'mostras', demonstra: 'demonstras', menciona: 'mencionas', explica: 'explicas', apresenta: 'apresentas', descreve: 'descreves', reconhece: 'reconheces', consegue: 'consegues', comunica: 'comunicas', evita: 'evitas', dá: 'dás', faz: 'fazes', diz: 'dizes', mantém: 'manténs' };
+function presenteTu(t) {
+  const m = t.match(/^(n[aã]o\s+)?(\p{L}+)(?![\p{L}-])(?!\s+(mais|menos|melhor|sempre|um vocabulário mais)(?![\p{L}]))/iu);
+  if (!m || !Object.hasOwn(PRESENTE, m[2].toLowerCase())) return t;
+  const fim = t.search(/[.!?](\s|$)/);
+  const frase = fim < 0 ? t : t.slice(0, fim);
+  return (m[1] || '') + maiuscula(m[2], PRESENTE[m[2].toLowerCase()]) +
+    frase.slice(m[0].length).replace(/(\s(?:e|mas)\s+|,\s+(?:e\s+|mas\s+)?)(n[aã]o\s+)?(\p{L}+)(?![\p{L}-])/gu, function (c, lig, nao, v) {
+      return Object.hasOwn(PRESENTE, v) ? lig + (nao || '') + PRESENTE[v] : c;
+    }) + t.slice(frase.length);
+}
+// "Foi claro" descreve o candidato; "Foi uma resposta curta" não
+const FOI_CANDIDATO = /(^|[.!?]\s+)(N[aã]o\s+)?foi\s+(?=((muito|bastante|pouco|mais)\s+)?(clar[oa]|coerente|diret[oa]|honest[oa]|sincer[oa]|objetiv[oa]|concret[oa]|capaz|educad[oa]|vag[oa]|breve|consistente|transparente|específic[oa])(?![\p{L}]))/giu;
+// Verbos dentro da frase que só podem ter o candidato como sujeito ("como lidou com o conflito", "o que faria"); ", o que fez as respostas parecerem..." não
+const VERBO_INTERNO = /(?<![\p{L}]|,\s)(como|o que)\s+(lidou|resolveu|fez|agiu|reagiu|geriu|superou|contribuiu|aprendeu|ajudou|mudou|(?:lida|fa|agi|reagi|resolve|geri|muda)ria)(?![\p{L}-])/giu;
+// "que está a trabalhar", "que acha que pode"; "que é importante" e "que pode ser difícil" não têm o candidato como sujeito
+const DISSE_QUE = /(?<![\p{L}])((?:mencion|diz|diss|reconhec|refer|admit|explic|afirm|mostr|demonstr)\p{L}*\s+que\s+)(está(?=\s+(?:a\s|interessad|motivad|dispost|dispon|pront|preparad))|acha|quer|gosta|conhece|tem(?=\s+(?:experiência|interesse|vontade|dificuldade|motivação)))(?![\p{L}])(\s+que\s+pode(?![\p{L}]))?(\s+(?:a empresa|a área|o setor)\s+e\s+está(?=\s+(?:interessad|motivad)))?/giu;
+const PRESENTE_QUE = { está: 'estás', acha: 'achas', quer: 'queres', gosta: 'gostas', conhece: 'conheces', tem: 'tens' };
+const POSSESSIVO = { seu: 'teu', sua: 'tua', seus: 'teus', suas: 'tuas' };
+// Se a frase já falou de outra pessoa ou da empresa, "a sua" pode não ser do candidato: fica igual
+const OUTRO_DONO = /(?<![\p{L}])(empresas?|equipas?|colegas?|grupos?|entrevistador\p{L}*|recrutador\p{L}*|clientes?|chefes?|professor\p{L}*|membros?|pessoas?)(?![\p{L}])/iu;
+function internosTu(t) {
+  // As citações do candidato não mudam
+  return t.split(/("[^"]*"|«[^»]*»|“[^”]*”|(?<![\p{L}])'[^']*'(?![\p{L}]))/u).map(function (parte, i) {
+    if (i % 2) return parte;
+    return parte
+      .replace(VERBO_INTERNO, function (m, lig, v) { return lig + ' ' + (/ria$/i.test(v) ? v + 's' : preteritoTu(v)); })
+      .replace(/(?<![\p{L}])como\s+se\s+organiza(?![\p{L}])/giu, function (m) { return maiuscula(m, 'como te organizas'); })
+      .replace(DISSE_QUE, function (m, ini, v, pode, e) { return ini + PRESENTE_QUE[v.toLowerCase()] + (pode ? ' que podes' : '') + (e ? e + 's' : ''); })
+      .replace(/(?<![\p{L}])porqu[eê]\s+(?:se\s+candidatou|candidatou-se)(?![\p{L}])/giu, 'porque te candidataste')
+      .split(/(?<=[.!?])(?=\s)/).map(function (frase) {
+        return frase.replace(/(?<![\p{L}])(seus?|suas?)(?![\p{L}])/giu, function (m, v, pos) {
+          return OUTRO_DONO.test(frase.slice(0, pos)) ? m : maiuscula(m, POSSESSIVO[v.toLowerCase()]);
+        });
+      }).join('');
+  }).join('');
+}
 function relatorioTu(t, conselho) {
-  const x = ptPortugal(t)
+  const pt = ptPortugal(t);
+  const x = internosTu(conselho ? pt : presenteTu(pt))
+    .replace(FOI_CANDIDATO, function (m, ini, nao) { return ini + (nao ? 'Não foste ' : 'Foste '); })
     .replace(/(^|[.!?]\s+)Tu\s+(n[aã]o\s+)?(\p{L}+)/gu, function (m, ini, nao, v) { const f = (nao ? 'não ' : '') + preteritoTu(v); return ini + f[0].toUpperCase() + f.slice(1); })
     .replace(/(^|[.!?]\s+)(N[aã]o\s+)?(\p{L}+)(?![\p{L}-])/gu, function (m, ini, nao, v) {
       if (!VERBOS_CANDIDATO.has(v.toLowerCase())) return m;
@@ -583,7 +626,7 @@ function validarRelatorio(r, d) {
     (Array.isArray(par[1]) ? par[1] : []).forEach(function (o) {
       const frase = filtrar(rel(fala(o.texto, 400), par[0] === 'a melhorar'), true);
       const chave = normalizar(frase);
-      if (quantos === 3 || vistos.has(chave) || copia(frase)) return;
+      if (quantos === 3 || vistos.has(chave) || copia(frase) || copia(fala(o.texto, 400))) return;
       vistos.add(chave);
       quantos++;
       const ex = (o.excerto || '').trim().replace(/^["'«“]+|["'»”]+$/g, '');

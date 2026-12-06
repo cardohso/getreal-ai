@@ -121,6 +121,40 @@ cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, a
 r = await tratarPedido(cli, pedidoSeg);
 ok(cli.pedidos.length === 1 && r.corpo.resultado.observacoes.some((o) => o.texto === 'Evita frases curtas e ambíguas.'), 'v9: sem elogio às frases curtas, o conselho fica igual');
 
+// Q14: o que ainda saía na 3.ª pessoa (frases da medição de 6 dez)
+const emTu = async (texto, lista) => {
+  const c = clienteFalso({ alterar: (j, req) => !req.includes('parametros') ? j : lista
+    ? { ...j, [lista]: [{ ...j[lista][0], texto }, j[lista][1]] }
+    : { ...j, parametros: j.parametros.map((x) => x.parametro === 'clareza' ? { ...x, explicacao: texto } : x) } });
+  const res = (await tratarPedido(c, pedidoSeg)).corpo.resultado;
+  return lista ? res.observacoes.find((o) => o.tipo === (lista === 'pontosFortes' ? 'ponto forte' : 'a melhorar')).texto : res.parametros.find((x) => x.parametro === 'clareza').explicacao;
+};
+for (const [lista, antes, depois] of [
+  [null, 'Usa frases curtas e diretas, mas com poucas palavras de preenchimento.', 'Usas frases curtas e diretas, com poucas palavras de preenchimento.'],
+  [null, 'Foi uma resposta curta.', 'Foi uma resposta curta.'],
+  [null, 'Usa mais exemplos concretos.', 'Usa mais exemplos concretos.'],
+  ['pontosFortes', 'Foi claro ao mencionar o interesse na empresa.', 'Foste claro ao mencionar o interesse na empresa.'],
+  ['pontosFortes', 'Foi coerente ao falar sobre o seu percurso profissional e motivação.', 'Foste coerente ao falar sobre o teu percurso profissional e motivação.'],
+  ['pontosFortes', 'Manifestou interesse pela empresa e pela oportunidade de aprendizagem.', 'Manifestaste interesse pela empresa e pela oportunidade de aprendizagem.'],
+  ['pontosFortes', 'Mencionou que está a trabalhar em melhorar a sua organização.', 'Mencionaste que estás a trabalhar em melhorar a tua organização.'],
+  ['pontosFortes', 'Mostraste interesse na empresa e na sua cultura.', 'Mostraste interesse na empresa e na sua cultura.'],
+  ['aMelhorar', 'Explica melhor como lidaria com pressão e situações técnicas complexas.', 'Explica melhor como lidarias com pressão e situações técnicas complexas.'],
+  ['aMelhorar', 'Explica melhor como lidou com o conflito.', 'Explica melhor como lidaste com o conflito.'],
+  ['aMelhorar', 'Explica melhor como se organiza para cumprir prazos.', 'Explica melhor como te organizas para cumprir prazos.'],
+  [null, 'Falaste com poucas palavras, o que fez as respostas parecerem superficiais.', 'Falaste com poucas palavras, o que fez as respostas parecerem superficiais.'],
+  ['pontosFortes', 'Mencionaste que é importante ouvir a equipa.', 'Mencionaste que é importante ouvir a equipa.'],
+  ['pontosFortes', 'Explica porquê candidatou-se à vaga, mostrando que conhece a empresa e está interessado em aprender.', 'Explicas porque te candidataste à vaga, mostrando que conheces a empresa e estás interessado em aprender.'],
+  ['aMelhorar', 'Usa um vocabulário mais variado.', 'Usa um vocabulário mais variado.'],
+  ['aMelhorar', 'Evita frases como "o seu projeto".', 'Evita frases como "o seu projeto".']
+]) {
+  const saiu = await emTu(antes, lista);
+  ok(saiu === depois, 'Q14: "' + antes + '"' + (antes === depois ? ' fica igual' : ' passa a "tu"') + (saiu === depois ? '' : ' (saiu: ' + saiu + ')'));
+}
+
+const copiaResp = [{ ...perguntas[0], resposta: 'Correu bem. Não sei bem o que mudaria' }, perguntas[1]];
+r = await tratarPedido(clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, aMelhorar: [{ ...j.aMelhorar[0], texto: 'Correu bem. Não sei bem o que mudaria.' }, j.aMelhorar[1]] } : j }), { ...pedidoSeg, dados: { ...pedidoSeg.dados, perguntas: copiaResp } });
+ok(r.estado === 200 && !r.corpo.resultado.observacoes.some((o) => /Correu bem/.test(o.texto)), 'Q14: uma observação que copia a resposta continua a ser retirada');
+
 // Inglês: o mesmo controlo, com frases neutras em inglês
 cli = clienteFalso({ alterar: (j, req) => req.includes('parametros') ? { ...j, parametros: j.parametros.map((x) => ({ ...x, explicacao: 'Good speaking pace, but few filler words.' })) } : j });
 r = await tratarPedido(cli, { ...pedidoSeg, dados: { ...pedidoSeg.dados, idioma: 'en' } });
@@ -302,7 +336,7 @@ r = await tratarPedido(alterarRel((j) => {
   j.parametros.forEach((p) => { p.explicacao = 'Fala com clareza, mas usa palavras de preenchimento. Faltou resultado. Conseguiu situação e ação, mas faltou resultado.'; });
   return { parametros: j.parametros, pontosFortes: [{ texto: 'Mencionou interesse na empresa.', excerto: '' }, { texto: 'Mantive uma resposta coerente.', excerto: '' }], aMelhorar: [{ texto: 'Não respondeu ao seguimento e ficou em silêncio, mas deixou-se ficar calmo.', excerto: '' }, { texto: 'Usa mais palavras de preenchimento.', excerto: '' }] };
 }), pedidoRel);
-ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Fala com clareza, mas usa palavras de preenchimento. Faltou resultado. Conseguiste situação e ação, mas faltou resultado.'), 'Q7 e Q13: a descrição das palavras de preenchimento fica igual e "faltou" não passa a "tu"');
+ok(r.corpo.resultado.parametros.every((p) => p.explicacao === 'Falas com clareza, mas usas palavras de preenchimento. Faltou resultado. Conseguiste situação e ação, mas faltou resultado.'), 'Q7 e Q13: a descrição das palavras de preenchimento mantém o sentido e "faltou" não passa a "tu"');
 ok(r.corpo.resultado.observacoes.map((o) => o.texto).join('|') === 'Mencionaste interesse na empresa.|Mantiveste uma resposta coerente.|Não respondeste ao seguimento e ficaste em silêncio, mas deixaste-te ficar calmo.|Evita palavras de preenchimento.', 'Q13: "Mencionou", "Mantive", "Não respondeu" e os verbos coordenados passam a "tu"; Q7 continua nos conselhos');
 
 // ---------- Adaptador do Ollama, contra um servidor de imitação da API /api/chat ----------
